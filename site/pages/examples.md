@@ -85,7 +85,7 @@ HTML output can employ a variety of styles (independent of content).  We use the
 - [Sample Article, default-modern style](examples/sample-article/default-modern)
 - [Sample Article, denver style](examples/sample-article/denver)
 - [Sample Article, boulder style](examples/sample-article/boulder)
-- [Sample Article, greely style](examples/sample-article/greely)
+- [Sample Article, greeley style](examples/sample-article/greeley)
 - [Sample Article, salem style](examples/sample-article/salem)
 - [Sample Article, tacoma style](examples/sample-article/tacoma)
 
