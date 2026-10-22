@@ -41,24 +41,24 @@ jobs:
 
         steps:
             - name: Checkout website
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Checkout pretext
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   repository: PreTeXtBook/pretext
                   ref: master
                   path: repos/pretext
 
             - name: Checkout pretext-projects
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   repository: PreTeXtBook/pretext-projects
                   ref: master
                   path: repos/pretext-projects
 
             - name: Checkout Git for Authors
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   repository: BooksHTML/gfa
                   ref: master
@@ -77,13 +77,15 @@ jobs:
               run: git config --global --add safe.directory '*'
 
             # Prerequisites listed at the top of  build.sh  that the
-            # pretext-full image does not already provide
+            # pretext-full image does not already provide.  The pretext
+            # repository does not track a lockfile for  mjsre  (see its
+            # update-sre  script), so that one is an  npm install
             - name: Install prerequisites
               run: |
                   apt-get update
                   apt-get install -y --no-install-recommends xsltproc
-                  pip install "pelican[markdown]"
-                  (cd repos/pretext/script/mjsre && npm ci)
+                  command -v pelican || pip install "pelican[markdown]"
+                  (cd repos/pretext/script/mjsre && npm install)
                   (cd repos/pretext/script/cssbuilder && npm ci)
                   (cd scripts/pretext-format && npm ci)
 
@@ -91,7 +93,7 @@ jobs:
               run: bash scripts/build.sh ci
 
             - name: Upload website
-              uses: actions/upload-pages-artifact@v3
+              uses: actions/upload-pages-artifact@v5
               with:
                   path: staged
 
@@ -112,4 +114,4 @@ jobs:
         steps:
             - name: Deploy to GitHub Pages
               id: deployment
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@v5
