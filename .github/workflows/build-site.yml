@@ -1,0 +1,115 @@
+# Build the pretextbook.org website with  scripts/build.sh  and
+# publish it with GitHub Pages.
+#
+# The build uses the most recent commit on the default branch of
+# each repository the site is made from:
+#
+#   PreTeXtBook/pretext           (examples, documentation, and the
+#                                  pretext code that builds them)
+#   PreTeXtBook/pretext-projects  (Gallery and Catalog data)
+#   BooksHTML/gfa                 (Git for Authors)
+#
+# Every run builds the site and keeps it as an artifact.  Only runs
+# on  main  (not pull requests) deploy it, and only once the
+# repository variable  PAGES_DEPLOY  is set to  yes  (Settings >
+# Secrets and variables > Actions > Variables), with Pages set to
+# deploy from GitHub Actions (Settings > Pages > Source).
+
+name: Build and deploy website
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+    workflow_dispatch:
+    # Nightly, to pick up new commits to the repositories above
+    schedule:
+        - cron: "0 9 * * *"
+
+permissions:
+    contents: read
+
+concurrency:
+    group: build-site-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        container: pretextbook/pretext-full:latest
+        timeout-minutes: 120
+
+        steps:
+            - name: Checkout website
+              uses: actions/checkout@v4
+
+            - name: Checkout pretext
+              uses: actions/checkout@v4
+              with:
+                  repository: PreTeXtBook/pretext
+                  ref: master
+                  path: repos/pretext
+
+            - name: Checkout pretext-projects
+              uses: actions/checkout@v4
+              with:
+                  repository: PreTeXtBook/pretext-projects
+                  ref: master
+                  path: repos/pretext-projects
+
+            - name: Checkout Git for Authors
+              uses: actions/checkout@v4
+              with:
+                  repository: BooksHTML/gfa
+                  ref: master
+                  path: repos/gfa
+
+            # Paths inside the container, which  github.workspace  is not
+            - name: Set build locations
+              run: |
+                  echo "REPOS=${GITHUB_WORKSPACE}/repos" >> "${GITHUB_ENV}"
+                  echo "STAGED=${GITHUB_WORKSPACE}/staged" >> "${GITHUB_ENV}"
+                  mkdir -p "${GITHUB_WORKSPACE}/staged"
+
+            # The checkouts are owned by a different user than the
+            # container's, and  build.sh  asks git for their commits
+            - name: Mark repositories as safe for git
+              run: git config --global --add safe.directory '*'
+
+            # Prerequisites listed at the top of  build.sh  that the
+            # pretext-full image does not already provide
+            - name: Install prerequisites
+              run: |
+                  apt-get update
+                  apt-get install -y --no-install-recommends xsltproc
+                  pip install "pelican[markdown]"
+                  (cd repos/pretext/script/mjsre && npm ci)
+                  (cd repos/pretext/script/cssbuilder && npm ci)
+                  (cd scripts/pretext-format && npm ci)
+
+            - name: Build website
+              run: bash scripts/build.sh ci
+
+            - name: Upload website
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: staged
+
+    deploy:
+        needs: build
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'yes'
+        runs-on: ubuntu-latest
+        permissions:
+            pages: write
+            id-token: write
+        concurrency:
+            group: pages
+            cancel-in-progress: false
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

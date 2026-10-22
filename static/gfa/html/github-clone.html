@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US">
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Copying a GitHub Repository (Forks, Clones)</title>
+<meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="Git for Authors">
+<meta property="book:author" content="Robert A. Beezer">
+<meta property="book:author" content="David Farmer">
+<script>var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    tags: "none",
+    tagSide: "right",
+    tagIndent: ".8em",
+    packages: {'[+]': ['base', 'extpfeil', 'ams', 'amscd', 'newcommand', 'knowl']}
+  },
+  options: {
+    ignoreHtmlClass: "tex2jax_ignore|ignore-math",
+    processHtmlClass: "process-math",
+  },
+  chtml: {
+    scale: 0.88,
+    mtextInheritFont: true
+  },
+  loader: {
+    load: ['input/asciimath', '[tex]/extpfeil', '[tex]/amscd', '[tex]/newcommand', '[pretext]/mathjaxknowl3.js'],
+    paths: {pretext: "https://pretextbook.org/js/lib"},
+  },
+  startup: {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+},
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script src="https://unpkg.com/lunr/lunr.js"></script><script src="lunr-pretext-search-index.js"></script><script src="https://pretextbook.org/js/0.13/pretext_search.js"></script><link href="https://pretextbook.org/css/0.4/pretext_search.css" rel="stylesheet" type="text/css">
+<script src="https://pretextbook.org/js/lib/jquery.min.js"></script><script src="https://pretextbook.org/js/lib/jquery.sticky.js"></script><script src="https://pretextbook.org/js/lib/jquery.espy.min.js"></script><script src="https://pretextbook.org/js/0.13/pretext.js"></script><script>miniversion=0.674</script><script src="https://pretextbook.org/js/0.13/pretext_add_on.js?x=1"></script><script src="https://pretextbook.org/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script><link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Inconsolata:400,700&amp;subset=latin,latin-ext" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/pretext.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/pretext_add_on.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/banner_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/toc_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/knowls_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/style_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/colors_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.4/setcolors.css" rel="stylesheet" type="text/css">
+</head>
+<body class="pretext-book ignore-math has-toc has-sidebar-left">
+<a class="assistive" href="#content">Skip to main content</a><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<header id="masthead" class="smallbuttons"><div class="banner"><div class="container">
+<a id="logo-link" href=""></a><div class="title-container">
+<h1 class="heading"><a href="git-for-authors.html"><span class="title">Git for Authors</span></a></h1>
+<p class="byline">Robert A. Beezer, David Farmer</p>
+</div>
+<div class="searchbox"><div class="searchwidget">
+<input id="ptxsearch" type="text" name="terms" placeholder="Search" onchange="doSearch()"><button id="searchbutton" type="button" onclick="doSearch()">🔍</button>
+</div></div>
+<div id="searchresultsplaceholder" style="display: none">
+<button id="closesearchresults" onclick="document.getElementById('searchresultsplaceholder').style.display = 'none'; return false;">x</button><h2>Search Results: <span id="searchterms"></span>
+</h2>
+<div id="searchempty"><span>No results.</span></div>
+<ol id="searchresults"></ol>
+</div>
+</div></div>
+<nav id="primary-navbar" class="navbar"><div class="container">
+<div class="navbar-top-buttons">
+<button class="sidebar-left-toggle-button button active" aria-label="Show or hide table of contents sidebar">Contents</button><div class="tree-nav toolbar toolbar-divisor-3"><span class="threebuttons"><a id="previousbutton" class="previous-button toolbar-item button" href="github-collaborators.html" title="Previous">Prev</a><a id="upbutton" class="up-button button toolbar-item" href="github-start.html" title="Up">Up</a><a id="nextbutton" class="next-button button toolbar-item" href="quick-reference.html" title="Next">Next</a></span></div>
+</div>
+<div class="navbar-bottom-buttons toolbar toolbar-divisor-4">
+<button class="sidebar-left-toggle-button button toolbar-item active">Contents</button><a class="previous-button toolbar-item button" href="github-collaborators.html" title="Previous">Prev</a><a class="up-button button toolbar-item" href="github-start.html" title="Up">Up</a><a class="next-button button toolbar-item" href="quick-reference.html" title="Next">Next</a>
+</div>
+</div></nav></header><div class="page">
+<div id="sidebar-left" class="sidebar" role="navigation"><div class="sidebar-content">
+<nav id="toc"><ul>
+<li class="link frontmatter"><a href="frontmatter-1.html" data-scroll="frontmatter-1" class="internal"><span class="title">Front Matter</span></a></li>
+<li class="link"><a href="introduction.html" data-scroll="introduction" class="internal"><span class="codenumber">1</span> <span class="title">Introduction</span></a></li>
+<li class="link"><a href="solo.html" data-scroll="solo" class="internal"><span class="codenumber">2</span> <span class="title">All By Yourself</span></a></li>
+<li class="link"><a href="friends.html" data-scroll="friends" class="internal"><span class="codenumber">3</span> <span class="title">With a Few Friends</span></a></li>
+<li class="link"><a href="control.html" data-scroll="control" class="internal"><span class="codenumber">4</span> <span class="title">In Control</span></a></li>
+<li class="link"><a href="merge-conflict.html" data-scroll="merge-conflict" class="internal"><span class="codenumber">5</span> <span class="title">Merge Conflicts</span></a></li>
+<li class="link"><a href="branch-management.html" data-scroll="branch-management" class="internal"><span class="codenumber">6</span> <span class="title">(*) Branch Management</span></a></li>
+<li class="link"><a href="oops.html" data-scroll="oops" class="internal"><span class="codenumber">7</span> <span class="title">(*) Oops!</span></a></li>
+<li class="link"><a href="miscellany.html" data-scroll="miscellany" class="internal"><span class="codenumber">8</span> <span class="title">Git Miscellany</span></a></li>
+<li class="link"><a href="parting-shot.html" data-scroll="parting-shot" class="internal"><span class="codenumber">9</span> <span class="title">Parting Shot</span></a></li>
+<li class="link backmatter"><a href="backmatter.html" data-scroll="backmatter" class="internal"><span class="title">Back Matter</span></a></li>
+<li class="link"><a href="git-start.html" data-scroll="git-start" class="internal"><span class="codenumber">A</span> <span class="title">Getting Started with Git</span></a></li>
+<li class="link"><a href="github-start.html" data-scroll="github-start" class="internal"><span class="codenumber">B</span> <span class="title">Getting Started with GitHub</span></a></li>
+<li class="link"><a href="quick-reference.html" data-scroll="quick-reference" class="internal"><span class="codenumber">C</span> <span class="title">Quick Reference</span></a></li>
+<li class="link"><a href="cheat-sheet-contributors.html" data-scroll="cheat-sheet-contributors" class="internal"><span class="codenumber">D</span> <span class="title">Cheat sheet for contributing to a project</span></a></li>
+<li class="link"><a href="cheat-sheet-overlord.html" data-scroll="cheat-sheet-overlord" class="internal"><span class="codenumber">E</span> <span class="title">Cheat sheet for managing pull requests</span></a></li>
+<li class="link"><a href="principle-list.html" data-scroll="principle-list" class="internal"><span class="codenumber">F</span> <span class="title">List of Principles</span></a></li>
+<li class="link"><a href="resources.html" data-scroll="resources" class="internal"><span class="title">Resources</span></a></li>
+</ul></nav><div class="extras"><nav><a class="pretext-link" href="https://pretextbook.org">Authored in PreTeXt</a><a href="https://www.mathjax.org"><img title="Powered by MathJax" src="https://www.mathjax.org/badge/badge.gif" alt="Powered by MathJax"></a></nav></div>
+</div></div>
+<main class="main"><div id="content" class="pretext-content"><section class="section" id="github-clone"><h2 class="heading hide-type">
+<span class="type">Section</span> <span class="codenumber">B.4</span> <span class="title">Copying a GitHub Repository (Forks, Clones)</span>
+</h2>
+<p id="p-294">For collaborators to work independently on a project, they need their own independent copy of a repository.  On GitHub you can visit somebody else's repository and <code class="code-inline tex2jax_ignore">fork</code> that repository.  This will make an entire independent copy of that person's repository in your account (where you have permission to modify your copy), and GitHub will remember where your copy came from.  In this case the copy is known as a <code class="code-inline tex2jax_ignore">fork</code>.  Yes, the word <code class="code-inline tex2jax_ignore">fork</code> has just been used as a verb, “Cameron forked Drew's repo”, and is also used as a noun, “Cameron's fork of Drew's repo.”  Making a fork of someone's project is a compliment, since it suggests interest, and the possibility of someday contributing back to the project, in the style of <a href="control.html" class="internal" title="Chapter 4: In Control">Chapter 4</a>.</p>
+<p id="p-295">You can also, and often may prefer, to copy a repository to your local computer.  You might like to write while on airplanes, on your desktop at work, or on your laptop at home in bed.  Then you can even collaborate with yourself and keep all those repositories syncronized.  So you could have copies of your project all over the place.</p>
+<p id="p-296">It is easy to copy a <code class="code-inline tex2jax_ignore">git</code> repository generally, and dead-simple to copy a GitHub-hosted repository.  To copy a GitHub repository, you need to know the URL.  It is a bit hidden.  On the main page for a project (yours, or somebody else's), you will find a box about a third of the way down, to the right, but just inside of  <code class="code-inline tex2jax_ignore">Download ZIP</code>.  It is prefixed by <code class="code-inline tex2jax_ignore">HTTPS</code>, but the distinguishing contents may be obscured.  You are looking for something like<pre class="code-block tex2jax_ignore">https://github.com/alice-jones/banking-paper.git
+</pre>which would fit our first GitHub example.  When you find it, highlight it and copy it to your clipboard.</p>
+<p id="p-297">Now open a terminal on your local machine where you can use the command-line.  Navigate to a directory, where a new repository-specific directory makes sense for your work.  In our first example, Alice might navigate to her existing <code class="code-inline tex2jax_ignore">~/papers/</code> directory, where she expects to soon have a <code class="code-inline tex2jax_ignore">~/papers/banking-paper</code> directory.  OK, all set.  Making a copy is known as a <dfn class="terminology">clone</dfn>.  (And a fork is just a special type of clone.)</p>
+<div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">alice@work:~/papers$ </span><b>git clone https://github.com/alice-jones/banking-paper.git
+</b>Cloning into 'banking-paper'...
+remote: Counting objects: 3, done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), done.
+Checking connectivity... done.
+</pre></div></div></div>
+<p id="p-298">The above may take a long time for a large repository (many large files, or a long history of many, many changes).  The output above is for an essentially empty repository.  Now verify the expected directory exists and has the expected files in it.</p></section></div></main>
+</div>
+</body>
+</html>

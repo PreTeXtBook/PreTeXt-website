@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Branches</title>
+<meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="Git for Authors">
+<meta property="book:author" content="Robert A. Beezer">
+<meta property="book:author" content="David Farmer">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "https://pretextbook.org/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="https://pretextbook.org/js/0.32/pretext_search.js"></script><link href="https://pretextbook.org/css/0.82/pretext_search.css" rel="stylesheet" type="text/css">
+<script>js_version = 0.32</script><script src="https://pretextbook.org/js/lib/jquery.min.js"></script><script src="https://pretextbook.org/js/lib/jquery.sticky.js"></script><script src="https://pretextbook.org/js/lib/jquery.espy.min.js"></script><script src="https://pretextbook.org/js/0.32/pretext.js"></script><script>miniversion=0.1</script><script src="https://pretextbook.org/js/0.32/pretext_add_on.js?x=1"></script><script src="https://pretextbook.org/js/0.32/user_preferences.js"></script><script src="https://pretextbook.org/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/dejavu-serif" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="https://pretextbook.org/css/0.82/pretext.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/pretext_add_on.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/shell_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/banner_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/navbar_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/toc_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/knowls_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/style_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/colors_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/setcolors.css" rel="stylesheet" type="text/css">
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner">
+<a id="logo-link" class="logo-link" target="_blank" href=""></a><div class="title-container">
+<h1 class="heading"><a href="git-for-authors.html"><span class="title">Git for Authors</span></a></h1>
+<p class="byline">Robert A. Beezer, David Farmer</p>
+</div>
+</div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"></span><span class="treebuttons"><a class="previous-button button" href="section-1.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="solo.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="commit-hashes.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1"><ul class="structural contains-active toc-item-list">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter-1.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="colophon-1.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="preface-1.html" class="internal"><span class="title">How to Read This Book</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="introduction.html" class="internal"><span class="codenumber">1</span> <span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="solo.html" class="internal"><span class="codenumber">2</span> <span class="title">All By Yourself</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Commits</span></a></div></li>
+<li class="toc-item toc-section active"><div class="toc-title-box"><a href="section-2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Branches</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="commit-hashes.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Commit Hashes</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="friends.html" class="internal"><span class="codenumber">3</span> <span class="title">With a Few Friends</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-4.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Collaborating across Time and Space</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-5.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Conflicting Edits</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="control.html" class="internal"><span class="codenumber">4</span> <span class="title">In Control</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-6.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Creating a Pull Request</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-7.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Reviewing and Accepting a Pull Request</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="merge-conflict.html" class="internal"><span class="codenumber">5</span> <span class="title">Merge Conflicts</span></a></div></li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="branch-management.html" class="internal"><span class="codenumber">6</span> <span class="title">(*) Branch Management</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="oops.html" class="internal"><span class="codenumber">7</span> <span class="title">(*) Oops!</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-section"><div class="toc-title-box"><a href="section-8.html" class="internal"><span class="codenumber">7.1</span> <span class="title">That is So Messed Up</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="miscellany.html" class="internal"><span class="codenumber">8</span> <span class="title">Git Miscellany</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-9.html" class="internal"><span class="codenumber">8.1</span> <span class="title">(*) Word Diff</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-10.html" class="internal"><span class="codenumber">8.2</span> <span class="title">(*) Impersonating a Commiter</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="the-stash.html" class="internal"><span class="codenumber">8.3</span> <span class="title">The Stash</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="tag-sign.html" class="internal"><span class="codenumber">8.4</span> <span class="title">(*) Tagging Releases, Signing a Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-13.html" class="internal"><span class="codenumber">8.5</span> <span class="title">(*) Who Did What, and When?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-14.html" class="internal"><span class="codenumber">8.6</span> <span class="title">(*) Where Did it All Go Wrong?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-15.html" class="internal"><span class="codenumber">8.7</span> <span class="title">(*) File Management</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-16.html" class="internal"><span class="codenumber">8.8</span> <span class="title">(*) Binary Files</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-17.html" class="internal"><span class="codenumber">8.9</span> <span class="title">(*) Everything: The reflog</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="readme.html" class="internal"><span class="codenumber">8.10</span> <span class="title">(*) README on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-19.html" class="internal"><span class="codenumber">8.11</span> <span class="title">(*) Log Display Options</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="parting-shot.html" class="internal"><span class="codenumber">9</span> <span class="title">Parting Shot</span></a></div></li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="git-start.html" class="internal"><span class="codenumber">A</span> <span class="title">Getting Started with Git</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-20.html" class="internal"><span class="codenumber">A.1</span> <span class="title">Installing Command-Line Git</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-21.html" class="internal"><span class="codenumber">A.2</span> <span class="title">Configuring Git the First Time</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-22.html" class="internal"><span class="codenumber">A.3</span> <span class="title">Initializing a Git Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-23.html" class="internal"><span class="codenumber">A.4</span> <span class="title">Ignore Temporary Files</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="github-start.html" class="internal"><span class="codenumber">B</span> <span class="title">Getting Started with GitHub</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-24.html" class="internal"><span class="codenumber">B.1</span> <span class="title">Make An Account</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="new-github-repo.html" class="internal"><span class="codenumber">B.2</span> <span class="title">Creating a New Repository on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-collaborators.html" class="internal"><span class="codenumber">B.3</span> <span class="title">Adding Collaborators to a GitHub Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-clone.html" class="internal"><span class="codenumber">B.4</span> <span class="title">Copying a GitHub Repository (Forks, Clones)</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="quick-reference.html" class="internal"><span class="codenumber">C</span> <span class="title">Quick Reference</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-contributors.html" class="internal"><span class="codenumber">D</span> <span class="title">Cheat sheet for contributing to a project</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-overlord.html" class="internal"><span class="codenumber">E</span> <span class="title">Cheat sheet for managing pull requests</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="principle-list.html" class="internal"><span class="codenumber">F</span> <span class="title">List of Principles</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="resources.html" class="internal"><span class="title">Resources</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="section-2"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space"> </span><span class="codenumber">2.2</span><span class="space"> </span><span class="title">Branches</span>
+</h2>
+<div class="para" id="p-43">The term <dfn class="terminology">branch</dfn> gets used many ways in <code class="code-inline tex2jax_ignore">git</code>, as a verb and a noun, likely because it is so fundamental.  We will introduce you to this concept with an exercise, that will also give you some idea of the power of the idea.  So even if you do not work the example right away, read through it, since it contains a lot of explanation.</div>
+<article class="exercise exercise-like" id="hero-heroine-edit"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space"> </span><span class="codenumber">2.2.1</span><span class="period">.</span><span class="space"> </span><span class="title">Hero and Heroine on Branches.</span>
+</h3>
+<div class="para" id="p-44">Make sure your practice repository has at least three files in it, with one typographic mistake.  So go ahead and create a new file and a new commit if you need to.  We will wait.</div> <div class="para" id="p-45">We are going to pretend that we are writing a novel and we want to design two possible endings.  In one, the hero dies, and in the other, the heroine dies.</div> <div class="para" id="p-46">Make sure your working directory is clean and type <code class="code-inline tex2jax_ignore">git branch heroine</code>.  Not much will appear to have just happened.  So here is a new diagnostic command you will want to use all the time.  Type <code class="code-inline tex2jax_ignore">git show-branch</code>.  This shows all of your possible branches, with an asterisk (“<code class="code-inline tex2jax_ignore">*</code>”) indicating the branch you are “on” and an exclamation mark indicating other branches  (“<code class="code-inline tex2jax_ignore">!</code>”).  It is not very informative yes, since your repository is just beginning to take shape and you have only just <em class="emphasis">created</em> a branch.  Be sure to keep this output visible in your terminal for an upcoming comparison.</div> <div class="para" id="p-47">Now we are going to move to you new branch.  Ready?  Type <code class="code-inline tex2jax_ignore">git checkout heroine</code>.  Now run <code class="code-inline tex2jax_ignore">git show-branch</code> again and compare to the previous output.  The big change is that the asterisk has moved to indicate the <code class="code-inline tex2jax_ignore">heroine</code> branch.  We say you are now <dfn class="terminology">on</dfn> the <code class="code-inline tex2jax_ignore">heroine</code> branch.  If you have experience with other revision control systems, the word “checkout” is fraught with other meanings that are not accurate.  Sorry, just get over it.  In <code class="code-inline tex2jax_ignore">git</code> the <code class="code-inline tex2jax_ignore">checkout</code> command will change the files in your working directory to some possibly different state, based on a different sequence of changes in a sequence of commits constituting a different branch.  (Remember, commits are collections of changes.)</div> <div class="para" id="p-48">Choose one of your two files without a typo and edit it to include some words about the heroine dying, and also remove some existing words at the same time.  Use <code class="code-inline tex2jax_ignore">git diff</code>, <code class="code-inline tex2jax_ignore">git add</code>, <code class="code-inline tex2jax_ignore">git commit</code> to form a new commit that is the changes you just made, and with a commit message about creating an ending where the heroine dies.  You should have a clean working directory after the commit.</div> <div class="para" id="p-49">Now <code class="code-inline tex2jax_ignore">show-branch</code> will show something interesting:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git show-branch
+</b>* [heroine] Create an ending where the heroine dies
+ ! [master] &lt;message about last commit on master&gt;
+--
+*  [heroine] Create an ending where the heroine dies
+*+ [master] &lt;message about last commit on master&gt;
+</pre></div></div></div> <div class="para" id="p-50">The top half lists all your branches, with color-coding and identifying symbols.  The bottom half tries to describe to you how those branches relate.  We will make it even more interesting shortly.</div> <div class="para" id="p-51">Close any files you have open in your editor, type <code class="code-inline tex2jax_ignore">git checkout master</code>, and open the files again.  Don’t panic.  You have restored your working directory to the state of all the accumulated changes up to the tip of the <code class="code-inline tex2jax_ignore">master</code> branch, so you do not see your most recent change to your novel.  The changes that constitute the brilliant ending about the death of the heroine is saved by <code class="code-inline tex2jax_ignore">git</code> in a place that it is hard for you to find but easy for you to manage.  Would you like your ending back?  Close your files, type <code class="code-inline tex2jax_ignore">git checkout heroine</code>, and open your files.  <code class="code-inline tex2jax_ignore">git</code> has manipulated your files and applied the changes with the ending, so now your novel should contain the new ending.</div> <div class="para" id="p-52">Perhaps you now see why <code class="code-inline tex2jax_ignore">git</code> can feel a bit foreign and why at some point you will have that “Oh, &amp;\#*!” feeling.  Don’t panic.  <code class="code-inline tex2jax_ignore">git</code> manipulates the state of the files in your working directory, so in a way those files are ethereal.  <code class="code-inline tex2jax_ignore">git</code> stores your commits (collections of changes) safely and can rewind and replay them in ways consistent with your writing while on various branches, using your working directory as a sort of sandbox or laboratory.</div> <div class="para" id="p-53">Switch back and forth several times between the <code class="code-inline tex2jax_ignore">master</code> and <code class="code-inline tex2jax_ignore">heroine</code> branches with <code class="code-inline tex2jax_ignore">git checkout</code>.  Close and open your files in your editor as you let <code class="code-inline tex2jax_ignore">git</code> manipulate your working directory.  Run <code class="code-inline tex2jax_ignore">git show-branch</code> liberally.  When you are ready, leave a file open when you know a <code class="code-inline tex2jax_ignore">checkout</code> is going to change it.  How does your editor react?  We don’t know, so can’t help.  But a good editor might say something like “File on disk changed, do you want to reload it?”  We use an editor that just silently reloads the file, unless there are unsaved edits in it by mistake.  If a <code class="code-inline tex2jax_ignore">git</code> <code class="code-inline tex2jax_ignore">checkout</code> results in a file not even being present, our editor leaves it in a state we find very confusing.  Sometimes this sort of behavior can be configured in a editor.  Experiment until this is not confusing and in the meantime as you are learning, close and reopen files as you instruct <code class="code-inline tex2jax_ignore">git</code> to manipulate the state of your working directory.</div> <div class="para" id="p-54">Ready for another branch?  Make sure you are on <code class="code-inline tex2jax_ignore">master</code> (by running <code class="code-inline tex2jax_ignore">git checkout master</code>).  Then make a new branch with <code class="code-inline tex2jax_ignore">git branch hero</code>, and switch to it with <code class="code-inline tex2jax_ignore">git checkout hero</code>.  Run <code class="code-inline tex2jax_ignore">git show-branch</code> as you go, studying carefully how the output is changing.</div> <div class="para" id="p-55">Open the file that is <em class="emphasis">different</em> from the one you edited before, and that is not the one with the typo.  Remove some words, and author an ending where the hero dies.  Create a commit with these changes, using a commit message about the hero dying.  (We might now use “commit” as a verb, and say <dfn class="terminology">commit your changes</dfn>.)  Now <code class="code-inline tex2jax_ignore">show-branch</code> will produce something like:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git show-branch
+</b>* [hero] Made an ending where the hero is dead
+ ! [heroine] Create an ending where the heroine dies
+  ! [master] &lt;message about last commit on master&gt;
+---
+*   [hero] Made an ending where the hero is dead
+ +  [heroine] Create an ending where the heroine dies
+*++ [master] &lt;message about last commit on master&gt;
+</pre></div></div></div> <div class="para" id="p-56">Now this is interesting.  You have three branches, you are on the <code class="code-inline tex2jax_ignore">hero</code> branch, and the <code class="code-inline tex2jax_ignore">heroine</code> and <code class="code-inline tex2jax_ignore">hero</code> branches contain divergent storylines based on a common beginning. (Everything up to <code class="code-inline tex2jax_ignore">master</code> is common and not reported in this output.)  Experiment checking out different branches, run <code class="code-inline tex2jax_ignore">show-branch</code> liberally, and do not forget that you can do things like <code class="code-inline tex2jax_ignore">git show hero</code> even if you are not presently on the <code class="code-inline tex2jax_ignore">hero</code> branch.  Get comfortable with the current state of your repository.  Notice that each of our two new branches could each be a sequence of many commits, but we just need one commit each for the purposes of this exercise.</div> <div class="para" id="p-57">As you looked around, did you notice that typographical error you made in the third file when you first start writing?  (If not, play along.)  Checkout the <code class="code-inline tex2jax_ignore">master</code> branch, open the file with the typo and and edit to correct the mistake.  Commit those changes.  You should now see:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git show-branch
+</b>! [hero] Made an ending where the hero is dead
+ ! [heroine] Create an ending where the heroine dies
+  * [master] Correct a misspelling
+---
+  * [master] Correct a misspelling
++   [hero] Made an ending where the hero is dead
+ +  [heroine] Create an ending where the heroine dies
+++* [master^] &lt;message about last commit on master&gt;
+</pre></div></div></div> <div class="para" id="p-58">Notice that the new commit has resulted in the tip of the <code class="code-inline tex2jax_ignore">master</code> branch moving to be the commit with the typo fix.  Every commit we have made so far has also moved the <dfn class="terminology">branch pointer</dfn> to a new tip, but this is the first time it was really interesting and significant.  Notice that through all these pointer movements we no longer have a pointer to the commit where all the branches originated.  Notice too that this report still shows the last of our pre-exercise commits, since that is where our three branches diverged from common material.</div> <div class="para" id="p-59">The good news is that we have two versions of our story and only fixed the typo once, while the bad news is that the <code class="code-inline tex2jax_ignore">master</code> branch has advanced and left the <code class="code-inline tex2jax_ignore">hero</code> and <code class="code-inline tex2jax_ignore">heroine</code> branches behind.  Do you see that in the output above?  As you checkout the three branches, you will see the effect of the three editing sessions, but they are all disjoint.  Said differently, switching to the <code class="code-inline tex2jax_ignore">hero</code> branch results in <code class="code-inline tex2jax_ignore">git</code> manipulating your working directory by applying a sequence of commits that do not contain the commit with the typo fix.  And similarly for the <code class="code-inline tex2jax_ignore">heroine</code> branch.  But not all is lost.</div> <div class="para" id="p-60">Here is where you begin to learn how to leverage <code class="code-inline tex2jax_ignore">git</code>.  We are going to rewind the <code class="code-inline tex2jax_ignore">hero</code> branch back to the commit where the branch began, and then we are going to replay our changes at the new tip of the <code class="code-inline tex2jax_ignore">master</code> branch.  And <code class="code-inline tex2jax_ignore">git</code> knows just how far to rewind.  (This would be slightly more interesting if our <code class="code-inline tex2jax_ignore">hero</code> branch had multiple commits beyond the old branch point.)</div> <div class="para" id="p-61">Ready?  Make sure your files are closed, and checkout the <code class="code-inline tex2jax_ignore">hero</code> branch, since this is the branch we are changing.  Run <code class="code-inline tex2jax_ignore">git log</code> now and save the output some place, because we want to see how the commit hashes behave.  Now run <code class="code-inline tex2jax_ignore">git rebase master</code>.  This tells <code class="code-inline tex2jax_ignore">git</code> to rewind the current branch (<code class="code-inline tex2jax_ignore">hero</code>), checkout <code class="code-inline tex2jax_ignore">master</code>, branch off <code class="code-inline tex2jax_ignore">master</code>, and replay the commits that were just rewound (in the opposite order), leaving the <code class="code-inline tex2jax_ignore">hero</code> branch pointer at the tip of the branch.  Remember, <code class="code-inline tex2jax_ignore">git</code> manipulates the files in your working directory by applying (replaying) commits in sequence.</div> <div class="para" id="p-62">You might be aware that in replaying the commits, <code class="code-inline tex2jax_ignore">git</code> might get confused by intermediate changes that had not been present when the commits were based on the original branch point.  These situations are known as <dfn class="terminology">conflicts</dfn>.  <code class="code-inline tex2jax_ignore">git</code> can be pretty smart about these, but sometimes they require intervention by the author.  If you have followed our instructions and used three files, then this will not happen in this exercise.  We address conflicts in <a href="friends.html" class="internal" title="Chapter 3: With a Few Friends">Chapter 3</a> and <a href="control.html" class="internal" title="Chapter 4: In Control">Chapter 4</a>.</div> <div class="para" id="p-63">Open your files and you should see the hero dying, and you should also see the typo fixed.  When I need to run this command, I say to myself “<code class="code-inline tex2jax_ignore">rebase</code> the current branch onto <code class="code-inline tex2jax_ignore">master</code>” to make sure I get it right and do the right thing.  Examine the result with <code class="code-inline tex2jax_ignore">git show-branch</code>.</div> <div class="para" id="p-64">Repeat this procedure to move the <code class="code-inline tex2jax_ignore">heroine</code> branch up to the tip of <code class="code-inline tex2jax_ignore">master</code>.  This is an exercise, so we will not hold your hand on this one.  Think carefully about each step while reviewing how we rebased the <code class="code-inline tex2jax_ignore">hero</code> branch.  When you are done, you should see:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git show-branch
+</b>! [hero] Made an ending where the hero is dead
+ * [heroine] Create an ending where the heroine dies
+  ! [master] Correct a misspelling
+---
++   [hero] Made an ending where the hero is dead
+ *  [heroine] Create an ending where the heroine dies
++*+ [master] Correct a misspelling
+</pre></div></div></div> <div class="para" id="p-65">Notice that <em class="emphasis">all</em> of the commits for the beginning of the story, prior to our typo fix are not shown in this output because they are now common to all the branches.</div> <div class="para" id="p-66">Before you experiment too much, checkout the <code class="code-inline tex2jax_ignore">hero</code> branch, and as beforehand, run <code class="code-inline tex2jax_ignore">git log</code>.  Compare with the output you save a few steps back.  You should see that the first commit (hero dies) now has a <em class="emphasis">totally different</em> commit hash, the second commit is the typo fix (which was not evident beforehand), and the present third commit is the previous second commit, with the <em class="emphasis">identical</em> commit hash.  We will discuss this outside of the exercise.  Now, explore your repository thoroughly with the various commands and diagnostics you have learned.</div> <div class="para" id="p-67">That is it, we are done.  Notice that you are maintaining two versions of your novel, can easily switch between working on one or the other, and you can edit common material just once in a way that is reflected in each version.  If you made a mess of this (which might be a good thing), just start over with a new repository and have a do-over.  Or maybe repeat the exercise with extra commits on each branch for a fuller experience and to solidify your new skills.</div></article><div class="para" id="p-68">The previous exercise begs the question: what to do once we decide which ending we want?  The next exercise has the answer.</div>
+<article class="exercise exercise-like" id="heroine-dies"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space"> </span><span class="codenumber">2.2.2</span><span class="period">.</span><span class="space"> </span><span class="title">Heroine Meets Her End.</span>
+</h3>
+<div class="para" id="p-69">Having thoroughly explored the possibilities, we have decided to kill off the heroine as the ending of our novel.  Briefly, we are going to take all the changes from the <code class="code-inline tex2jax_ignore">heroine</code> branch and move them into the <code class="code-inline tex2jax_ignore">master</code> branch permanently.  Then we will deal with the <code class="code-inline tex2jax_ignore">hero</code> branch.</div>  <div class="para" id="p-70">First, checkout the <code class="code-inline tex2jax_ignore">master</code> branch since that is the branch we will be changing.  Then it is as simple as <code class="code-inline tex2jax_ignore">git merge heroine</code>.  Through this <dfn class="terminology">merge</dfn> you have taken the changes from the <code class="code-inline tex2jax_ignore">heroine</code> branch and brought them into the <code class="code-inline tex2jax_ignore">master</code> branch.  You should have output something like:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git merge heroine
+</b>Updating 842f83c..c7fe82d
+Fast-forward
+ some-file.txt | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+</pre></div></div></div> <div class="para" id="p-71">The file listed should be the one you edited with the story of the death of the heroine.  For more diagnostics:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git show-branch
+</b>! [hero] Made an ending where the hero is dead
+ ! [heroine] Create an ending where the heroine dies
+  * [master] Create an ending where the heroine dies
+---
++   [hero] Made an ending where the hero is dead
+ +* [heroine] Create an ending where the heroine dies
+++* [hero^] Correct a misspelling
+</pre></div></div></div> <div class="para" id="p-72">Now the <code class="code-inline tex2jax_ignore">heroine</code> and <code class="code-inline tex2jax_ignore">master</code> branches are identical, and the <code class="code-inline tex2jax_ignore">master</code> pointer has advanced one commit, so that the <code class="code-inline tex2jax_ignore">hero</code> branch still splits off prematurely from <code class="code-inline tex2jax_ignore">master</code>, but the <code class="code-inline tex2jax_ignore">heroine</code> branch does not.</div> <div class="para" id="p-73">Running <code class="code-inline tex2jax_ignore">git log</code> you will see that the second commit (the typo fix) was reported by the merge as a short commit hash in the output (<code class="code-inline tex2jax_ignore">XXXX</code>) and the first commit (the heroine ending) is also reported by the merge via a short commit hash (<code class="code-inline tex2jax_ignore">XXXX</code>).  This is the movement of the <code class="code-inline tex2jax_ignore">master</code> branch pointer, indicated by <code class="code-inline tex2jax_ignore">..</code> between the hashes.</div> <div class="para" id="p-74">This is actually a very special type of merge, known as a <dfn class="terminology">fast-forward</dfn> merge, as reported in the output.  Since the <code class="code-inline tex2jax_ignore">heroine</code> branch splits off from the tip of the <code class="code-inline tex2jax_ignore">master</code> branch, it is trivial to rewind all the <code class="code-inline tex2jax_ignore">heroine</code> commits back to <code class="code-inline tex2jax_ignore">master</code> and then replay them onto <code class="code-inline tex2jax_ignore">master</code>.  Think about that for a minute.  Not only is it trivial, it borders on silly.</div> <div class="para" id="p-75">Here is what really happens in a fast-forward merge.  No commits are rewound and replayed.  <code class="code-inline tex2jax_ignore">git</code> simply moves the <code class="code-inline tex2jax_ignore">master</code> branch pointer from its original location, so that it points to the same commit as the one that <code class="code-inline tex2jax_ignore">heroine</code> points to.  This has two implications.  First, none of the commits on the <code class="code-inline tex2jax_ignore">heroine</code> branch change in any way.  Second, once the merge is completed <code class="code-inline tex2jax_ignore">master</code> and <code class="code-inline tex2jax_ignore">heroine</code> are redundant, as they point to the same commit, as you can see in the top half of the output from <code class="code-inline tex2jax_ignore">show-branch</code> where the commit message is duplicated.</div> <div class="para" id="p-76">The previous paragraph is an important realization, but you might be wise to forget about it.  In the long run, it is better to think of this merge as bringing (merging) the changes on <code class="code-inline tex2jax_ignore">heroine</code> into <code class="code-inline tex2jax_ignore">master</code>.  That is the more general situation, and we remember how the simpler version of describing a fast-forward merge confused more general concepts later.</div> <div class="para" id="p-77">Now we have a bit of a mess on our hands.  The <code class="code-inline tex2jax_ignore">heroine</code> branch pointer is redundant, but really it is obsolete.  Our trial death of the heroine is no longer experimental, we have decided that is the ending we want and now it is part of <code class="code-inline tex2jax_ignore">master</code>.  Let us kill the <code class="code-inline tex2jax_ignore">heroine</code> branch pointer too.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git branch -d heroine
+</b>Deleted branch heroine (was c7fe82d)
+</pre></div></div></div> <div class="para" id="p-78">Note in the output the short-version commit hash for the commit that is the current tip of <code class="code-inline tex2jax_ignore">master</code>, that is what <code class="code-inline tex2jax_ignore">heroine</code> also pointed to.  Most of your work will initially reside on branches, so deleting a branch pointer sounds like a dangerous thing to do, and it is.  But <code class="code-inline tex2jax_ignore">git</code> has your back.  Try the following:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git branch -d master
+</b>error: Cannot delete the branch 'master' which you are currently on.
+</pre></div></div></div> <div class="para" id="p-79">That is good.  You would not want to delete the branch you were on, as then you would be totally lost.  So let us try cleaning up another part of our mess.  We still have the <code class="code-inline tex2jax_ignore">hero</code> branch, with the ending we did not choose.  Let us delete that:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">rob@lava:~/books/ppw$ </span><b>git branch -d hero
+</b>error: The branch 'hero' is not fully merged.
+If you are sure you want to delete it, run 'git branch -D hero'.
+</pre></div></div></div> <div class="para" id="p-80">When we deleted the branch pointer to <code class="code-inline tex2jax_ignore">heroine</code>, <code class="code-inline tex2jax_ignore">git</code> knew it was redundant and happily deleted it at once with no questions asked.  But the branch pointer <code class="code-inline tex2jax_ignore">hero</code> lets us reference commits we cannot locate any other way, specifically the commit where we let the hero die.  So <code class="code-inline tex2jax_ignore">git</code> makes us be a bit more certain and we need the upper-case variant of the switch to get rid of it.  Be careful, because if you lose track of commits, they can be hard to resurrect and eventually <code class="code-inline tex2jax_ignore">git</code> will <dfn class="terminology">garbage collect</dfn> them when it does some automatic spring cleaning of your repository.  For us, there is no real harm in leaving the <code class="code-inline tex2jax_ignore">hero</code> branch in place, and it is instructive to wait a while before killing it.  It is doing no damage where it is, we do not ever need to check it out, though eventually we will grow tired of seeing it in all our diagnostic reports.</div></article><div class="para" id="p-81">Realize that the decision above to merge <code class="code-inline tex2jax_ignore">heroine</code> into <code class="code-inline tex2jax_ignore">master</code> should not be taken lightly, as it is quite difficult to reverse it, and not really in the spirit of how you use <code class="code-inline tex2jax_ignore">git</code>.  Branches like <code class="code-inline tex2jax_ignore">hero</code> and <code class="code-inline tex2jax_ignore">heroine</code> are sometimes called <dfn class="terminology">topic branches</dfn>.  Or in a nod to software development they may be called <dfn class="terminology">feature branches</dfn>, since they might be used to create and test a new feature for a larger piece of software.  I like to refer to a branch like <code class="code-inline tex2jax_ignore">master</code> as the <dfn class="terminology">mainline</dfn>.  An essential aspect of working with <code class="code-inline tex2jax_ignore">git</code> is to always work on a branch, and realize that there is little cost to making a branch, merging it, and then deleting the (temporary) branch pointer.  I have made branches that only had a lifetime of five minutes.  That is a principle.</div>
+<article class="principle theorem-like" id="principle-branch-often"><h3 class="heading">
+<span class="type">Principle</span><span class="space"> </span><span class="codenumber">2.2.3</span><span class="period">.</span><span class="space"> </span><span class="title">Always Work on a Branch.</span>
+</h3>
+<div class="para" id="p-82">Always make a topic branch off your mainline when starting new work, and only merge once satisfied.</div></article></section></div>
+<div class="ptx-content-footer">
+<a class="previous-button button" href="section-1.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="commit-hashes.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="338 3000 8772 6866"><g style="stroke-width:.025in; stroke:black; fill:none"><polyline points="472,3590 472,9732 " style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png"></a>
+</div>
+</body>
+</html>

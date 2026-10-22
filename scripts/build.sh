@@ -5,6 +5,7 @@
 # History
 #
 #  2025-11-12  Fresh start
+#  2026-10-22  "ci" option for automated builds, static content
 
 #######################
 # Script Infrastructure
@@ -14,8 +15,12 @@
 # See paths.sh.template, copy to paths.sh and edit
 # "dot" syntax is POSIX for "source"
 # Alternatives: http://stackoverflow.com/questions/192292
+# An automated build (the "ci" option below) has no  paths.sh,
+# and instead receives REPOS from its environment.
 DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-. ${DIR}/paths.sh
+if [ -f ${DIR}/paths.sh ] ; then
+	. ${DIR}/paths.sh
+fi
 
 echo ${DIR}
 # Default is to use public repositories, for the best fidelity
@@ -23,11 +28,42 @@ echo ${DIR}
 # version/branch of some repositories, principally pretext itself.
 # So we allow a single command line option "local", which if present
 # will adjust some components of the build.
+#
+# The other command line option, "ci", is for an automated build,
+# such as the GitHub Actions workflow in
+#
+#     .github/workflows/build-site.yml
+#
+# The workflow has already checked out each repository at the
+# commit to build, so none of them is updated here.  And the
+# workflow publishes the staged site itself, so there is no rsync.
+# Set STAGED in the environment to choose the staging directory,
+# so the workflow knows where to find the finished site.
 
-if [ "${1}" = "local" ] ; then
-	declare PTX=${LOCALPTX}
-else
-	declare PTX=${REPOS}/pretext
+declare MODE=${1:-public}
+case "${MODE}" in
+	public|ci)
+		declare PTX=${REPOS}/pretext
+		;;
+	local)
+		declare PTX=${LOCALPTX}
+		;;
+	*)
+		echo "ERROR: unrecognized option \"${1}\", expecting  local  or  ci  (or nothing)." >&2
+		exit 1
+		;;
+esac
+
+if [ -z "${REPOS:-}" ] ; then
+	echo "ERROR: REPOS is not set.  Set it in  paths.sh  (see paths.template.sh) or in the environment." >&2
+	exit 1
+fi
+
+# An unattended build must stop at the first failure, rather than
+# carry on and publish a site with pieces missing.  An interactive
+# build carries on, and the failure is there in the terminal.
+if [ "${MODE}" = "ci" ] ; then
+	set -e
 fi
 
 # When debugging changes, leave the local temporary directories
@@ -97,6 +133,10 @@ DEBUG=1
 #     processor, which must be installed.  On Debian:
 #
 #         apt install fop
+#
+# 7.  The  static  directory of the website repository holds material
+#     that no build here produces, and it is copied into the site
+#     first.  See the "Static content" section below.
 
 #######################
 # Temporary Directories
@@ -115,7 +155,8 @@ SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/scratch.XXXXXXXX")
 
 # The build script make a temporary copy of all the material that
 # belongs on the website, then moves it to the website  host proper.
-STAGED=$(mktemp -d "${TMPDIR:-/tmp}/staged.XXXXXXXX")
+# An automated build may name this directory in the environment.
+STAGED=${STAGED:-$(mktemp -d "${TMPDIR:-/tmp}/staged.XXXXXXXX")}
 
 
 ############################
@@ -213,7 +254,7 @@ fi
 # loudly, it just quietly builds and publishes the wrong site.  So the
 # state is checked, and anything unexpected stops the build outright
 # rather than letting it proceed.
-if [ "${1}" != "local" ] ; then
+if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: website repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
@@ -253,7 +294,7 @@ fi
 # PreTeXt, master branch of *public* repository
 # Do not touch a local version, it might be in
 # any sort of state for testing purposes
-if [ "${1}" != "local" ] ; then
+if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: PreTeXt repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
@@ -264,7 +305,7 @@ fi
 
 # PreTeXt Projects repository
 # Data and tools for Catalog and Gallery
-if [ "${1}" != "local" ] ; then
+if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: PreTeXt Projects repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
@@ -274,7 +315,7 @@ if [ "${1}" != "local" ] ; then
 fi
 
 # Git for Authors, master branch of *public* repository
-if [ "${1}" != "local" ] ; then
+if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: Git for Authors repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
@@ -282,6 +323,21 @@ if [ "${1}" != "local" ] ; then
 	git checkout master
 	git pull
 fi
+
+##################
+# Static content #
+##################
+
+# Material on the website that no build here produces:  CSS and
+# Javascript of older PreTeXt versions (books built with those
+# versions still load them from pretextbook.org), pages and images
+# from earlier versions of the site, and the CNAME file naming the
+# domain for GitHub Pages.  Copied first, so that anything built
+# below replaces a file of the same name.
+echo
+echo "BUILD: copying static content :BUILD"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+cp -a ${DIR}/../static/. ${STAGED}
 
 #################
 # Landing pages #
@@ -529,6 +585,20 @@ ${PTXPTX} -v -d ${EXAMPLESOUT}/sample-slideshow/revealjs -c doc -f revealjs -p $
 
 
 ############
+# Build Info
+############
+
+# Record the commit of each repository that went into this build,
+# so the published site says what it was built from
+echo
+echo "BUILD: recording repository commits :BUILD"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+for REPO in ${DIR}/.. ${PTX} ${PP} ${GFA}; do
+	echo "$(basename $(cd ${REPO} && pwd)) $(git -C ${REPO} rev-parse HEAD)"
+done > ${STAGED}/build-info.txt
+cat ${STAGED}/build-info.txt
+
+############
 # Rsync Site
 ############
 
@@ -537,7 +607,7 @@ ${PTXPTX} -v -d ${EXAMPLESOUT}/sample-slideshow/revealjs -c doc -f revealjs -p $
 
 declare RSYNC="rsync --verbose  --progress --stats --compress --rsh=/usr/bin/ssh --recursive --delete --exclude=beta"
 
-if [ "${1}" != "local" ] ; then
+if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: running rsyncs, will need  utmost@utmost.aimath.org  password... :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"

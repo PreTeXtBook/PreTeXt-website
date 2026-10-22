@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Collaborating across Time and Space</title>
+<meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="Git for Authors">
+<meta property="book:author" content="Robert A. Beezer">
+<meta property="book:author" content="David Farmer">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "https://pretextbook.org/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="https://pretextbook.org/js/0.32/pretext_search.js"></script><link href="https://pretextbook.org/css/0.82/pretext_search.css" rel="stylesheet" type="text/css">
+<script>js_version = 0.32</script><script src="https://pretextbook.org/js/lib/jquery.min.js"></script><script src="https://pretextbook.org/js/lib/jquery.sticky.js"></script><script src="https://pretextbook.org/js/lib/jquery.espy.min.js"></script><script src="https://pretextbook.org/js/0.32/pretext.js"></script><script>miniversion=0.1</script><script src="https://pretextbook.org/js/0.32/pretext_add_on.js?x=1"></script><script src="https://pretextbook.org/js/0.32/user_preferences.js"></script><script src="https://pretextbook.org/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/dejavu-serif" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="https://pretextbook.org/css/0.82/pretext.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/pretext_add_on.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/shell_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/banner_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/navbar_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/toc_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/knowls_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/style_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/colors_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/setcolors.css" rel="stylesheet" type="text/css">
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner">
+<a id="logo-link" class="logo-link" target="_blank" href=""></a><div class="title-container">
+<h1 class="heading"><a href="git-for-authors.html"><span class="title">Git for Authors</span></a></h1>
+<p class="byline">Robert A. Beezer, David Farmer</p>
+</div>
+</div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"></span><span class="treebuttons"><a class="previous-button button" href="friends.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="friends.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-5.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1"><ul class="structural contains-active toc-item-list">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter-1.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="colophon-1.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="preface-1.html" class="internal"><span class="title">How to Read This Book</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="introduction.html" class="internal"><span class="codenumber">1</span> <span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="solo.html" class="internal"><span class="codenumber">2</span> <span class="title">All By Yourself</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Commits</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Branches</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="commit-hashes.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Commit Hashes</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="friends.html" class="internal"><span class="codenumber">3</span> <span class="title">With a Few Friends</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section active"><div class="toc-title-box"><a href="section-4.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Collaborating across Time and Space</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-5.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Conflicting Edits</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="control.html" class="internal"><span class="codenumber">4</span> <span class="title">In Control</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-6.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Creating a Pull Request</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-7.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Reviewing and Accepting a Pull Request</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="merge-conflict.html" class="internal"><span class="codenumber">5</span> <span class="title">Merge Conflicts</span></a></div></li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="branch-management.html" class="internal"><span class="codenumber">6</span> <span class="title">(*) Branch Management</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="oops.html" class="internal"><span class="codenumber">7</span> <span class="title">(*) Oops!</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-section"><div class="toc-title-box"><a href="section-8.html" class="internal"><span class="codenumber">7.1</span> <span class="title">That is So Messed Up</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="miscellany.html" class="internal"><span class="codenumber">8</span> <span class="title">Git Miscellany</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-9.html" class="internal"><span class="codenumber">8.1</span> <span class="title">(*) Word Diff</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-10.html" class="internal"><span class="codenumber">8.2</span> <span class="title">(*) Impersonating a Commiter</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="the-stash.html" class="internal"><span class="codenumber">8.3</span> <span class="title">The Stash</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="tag-sign.html" class="internal"><span class="codenumber">8.4</span> <span class="title">(*) Tagging Releases, Signing a Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-13.html" class="internal"><span class="codenumber">8.5</span> <span class="title">(*) Who Did What, and When?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-14.html" class="internal"><span class="codenumber">8.6</span> <span class="title">(*) Where Did it All Go Wrong?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-15.html" class="internal"><span class="codenumber">8.7</span> <span class="title">(*) File Management</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-16.html" class="internal"><span class="codenumber">8.8</span> <span class="title">(*) Binary Files</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-17.html" class="internal"><span class="codenumber">8.9</span> <span class="title">(*) Everything: The reflog</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="readme.html" class="internal"><span class="codenumber">8.10</span> <span class="title">(*) README on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-19.html" class="internal"><span class="codenumber">8.11</span> <span class="title">(*) Log Display Options</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="parting-shot.html" class="internal"><span class="codenumber">9</span> <span class="title">Parting Shot</span></a></div></li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="git-start.html" class="internal"><span class="codenumber">A</span> <span class="title">Getting Started with Git</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-20.html" class="internal"><span class="codenumber">A.1</span> <span class="title">Installing Command-Line Git</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-21.html" class="internal"><span class="codenumber">A.2</span> <span class="title">Configuring Git the First Time</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-22.html" class="internal"><span class="codenumber">A.3</span> <span class="title">Initializing a Git Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-23.html" class="internal"><span class="codenumber">A.4</span> <span class="title">Ignore Temporary Files</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="github-start.html" class="internal"><span class="codenumber">B</span> <span class="title">Getting Started with GitHub</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-24.html" class="internal"><span class="codenumber">B.1</span> <span class="title">Make An Account</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="new-github-repo.html" class="internal"><span class="codenumber">B.2</span> <span class="title">Creating a New Repository on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-collaborators.html" class="internal"><span class="codenumber">B.3</span> <span class="title">Adding Collaborators to a GitHub Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-clone.html" class="internal"><span class="codenumber">B.4</span> <span class="title">Copying a GitHub Repository (Forks, Clones)</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="quick-reference.html" class="internal"><span class="codenumber">C</span> <span class="title">Quick Reference</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-contributors.html" class="internal"><span class="codenumber">D</span> <span class="title">Cheat sheet for contributing to a project</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-overlord.html" class="internal"><span class="codenumber">E</span> <span class="title">Cheat sheet for managing pull requests</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="principle-list.html" class="internal"><span class="codenumber">F</span> <span class="title">List of Principles</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="resources.html" class="internal"><span class="title">Resources</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="section-4"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space"> </span><span class="codenumber">3.1</span><span class="space"> </span><span class="title">Collaborating across Time and Space</span>
+</h2>
+<div class="para" id="p-93">To get started, visit <a href="github-start.html" class="internal" title="Appendix B: Getting Started with GitHub">Appendix B</a>, read the advice on making a GitHub account, and make an account.  Then come back here to work the following example.  To keep things simple, we will walk through an exercise with just two co-authors, but you might imagine up to about five individuals participating in the following.</div>
+<article class="exercise exercise-like" id="exercise-4"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space"> </span><span class="codenumber">3.1.1</span><span class="period">.</span><span class="space"> </span><span class="title">Alice and Bob Write Crypto.</span>
+</h3>
+<div class="para" id="p-94">Alice and Bob are two professional cryptographers who have discovered a weakness in a critical algorithm underlying much of the world’s electronic banking programs.  They need to get the details out quickly as a research paper that they will host on the <a class="external" href="https://arxiv.org/" target="_blank">arXiv</a><a class="xref" id="fn-3" href="" data-knowl="./knowl/fn/fn-3.html" title="Footnote 3.1.1"><sup> 1 </sup></a> for the security community to vet.  Alice and Bob have known each other for years. They trust each others technical skills and writing style, and even better, they both have GitHub accounts.  In the best traditions of cryptography research, they decide to write their paper openly as a public GitHub repository, and they decide to host the repository in Alice’s account.  Everything else will be discussed on GitHub.</div> <div class="para" id="p-95">Work this exercise playing the role of Alice.  If you have a friend who can be Bob, all the better, but you can also play both sides of the collaboration yourself and get almost as much out of the exercise (if Bob is somebody else, then he need a GitHub account, but if you are playing both sides, then your one GitHub account is enough.).  Alice (you!) will log into her GitHub account and initiate a new repository.  Recall that in <a href="solo.html" class="internal" title="Chapter 2: All By Yourself">Chapter 2</a> we created a new repository on our local computer at the command-line with <code class="code-inline tex2jax_ignore">git init</code>.  Now Alice will let GitHub do that step since GitHub will automatically configure the repository for subsequent communication.</div> <div class="para" id="p-96">See <a href="new-github-repo.html" class="internal" title="Section B.2: Creating a New Repository on GitHub">Section B.2</a> and <a href="github-collaborators.html" class="internal" title="Section B.3: Adding Collaborators to a GitHub Repository">Section B.3</a> for instructions on the steps in this paragraph.  Alice will create a new repository and name it <code class="code-inline tex2jax_ignore">banking-paper</code>.  She will make Bob a collaborator on the repository since she knows Bob’s username on GitHub from their previous collaborations.  So there is now a fresh repository on GitHub, which Alice and Bob can manipulate.  We are going to call this the <dfn class="terminology">definitive repository</dfn>, as it will hold the “official” version of their paper.  In a minute we will setup Alice and Bob with local copies, but they have agreed that those are just their local workspaces and the repository on GitHub always holds the latest, and presumably best, version of their paper.</div> <div class="para" id="p-97">
+<a href="github-clone.html" class="internal" title="Section B.4: Copying a GitHub Repository (Forks, Clones)">Section B.4</a> contains the necessary instructions for this paragraph, but are more general, so read them and this paragraph through completely before doing anything.  In particular, ignore any discussion of “forks” until <a href="control.html" class="internal" title="Chapter 4: In Control">Chapter 4</a>.  Alice should make a copy of the fresh repository onto her work computer, and Bob should do the same.  If you are playing both sides this exercise yourself, copy the repository once, and then rename the <code class="code-inline tex2jax_ignore">banking-paper</code> directory to <code class="code-inline tex2jax_ignore">alice-banking</code>.  Then copy again and rename the resulting directory as <code class="code-inline tex2jax_ignore">bob-banking</code>.  These changes have zero effect on how your repository behaves, but you will need to mentally figure out which files you should be working with in the remainder of the exercise.</div> <div class="para" id="p-98">In principle, Alice and Bob are totally setup and organized, and never even need to visit the GitHub site ever again.  But GitHub has some nice tools and Alice and Bob have decided to be 100% transparent in their work.  A GitHub <dfn class="terminology">issue</dfn> is like a topic on an online discussion forum.  It is designed mostly for reporting and discussing bugs in software, or requesting and implementing new features in software.  But they can also be used for planning and discussion.  Alice and Bob would like to plan their writing as an open discussion on GitHub, deciding that Alice will concentrate on the introduction since she is the better overall writer, and Bob will therefore get started on the section with the details of the vulnerability.  They will work more closely on the final section containing recommendations.</div> <div class="para" id="p-99">So in our exercise, Alice should create a branch off of <code class="code-inline tex2jax_ignore">master</code> named <code class="code-inline tex2jax_ignore">intro</code>, create a file <code class="code-inline tex2jax_ignore">intoduction.txt</code>, add it to her branch, make some edits, commit the changes, and so on.  Bob should do similarly but make a branch off <code class="code-inline tex2jax_ignore">master</code> named <code class="code-inline tex2jax_ignore">vulnerable</code> where he adds and edits a file <code class="code-inline tex2jax_ignore">vulnerability.txt</code> as a series of commits.  Recall that <a href="" class="xref" data-knowl="./knowl/xref/principle-branch-often.html" title="Principle 2.2.3: Always Work on a Branch">Principle 2.2.3</a> says Alice and Bob should do all of their work on branches.</div> <div class="para" id="p-100">Alice had the simpler task, so let us assume she finishes the introduction first.  She does not know she is first, she does not even have any idea where Bob is in his writing.  She has been doing her best to get the introduction right, and to not disturb Bob, who is presumably also working hard.  So Alice suspects there are no new commits on the <code class="code-inline tex2jax_ignore">master</code> branch, but does not really know.  OK, Alice is going to update <code class="code-inline tex2jax_ignore">master</code> with a <dfn class="terminology">pull</dfn>, see no new commits there, do a fast-forward merge of her <code class="code-inline tex2jax_ignore">intro</code> branch into <code class="code-inline tex2jax_ignore">master</code> locally, and then <dfn class="terminology">push</dfn> her <code class="code-inline tex2jax_ignore">master</code> branch to GitHub.  We will do the details carefully, but recognize that the <code class="code-inline tex2jax_ignore">push</code> and <code class="code-inline tex2jax_ignore">pull</code> are the only new concepts we did not cover in <a href="solo.html" class="internal" title="Chapter 2: All By Yourself">Chapter 2</a>.</div>  <div class="para" id="p-101">But first, a bit of diagnostic work.  Alice’s repository was copied from GitHub and therefore is aware of its heritage.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">alice@work:~/papers/banking-paper$ </span><b>git remote -v
+</b>origin  https://github.com/alice-jones/banking-paper.git (fetch)
+origin  https://github.com/alice-jones/banking-paper.git (push)
+</pre></div></div></div> <div class="para" id="p-102">Alice’s local version of the repository has a <dfn class="terminology">remote</dfn> that carries the information necessary to communicate with the definitive repository.  Since Bob made a similar copy he has an <em class="emphasis">identical</em> remote (remember the co-authors are sharing a definitive repository in Alice’s account).  The remote goes by the name <code class="code-inline tex2jax_ignore">origin</code>, which is customary, similar to the <code class="code-inline tex2jax_ignore">master</code> branch.  You can add as many remotes as you like, putting your repository in contact with as many different copies as you can think of.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">alice@work:~/papers/banking-paper$ </span><b>git checkout master
+</b>Switched to branch 'master'
+Your branch is up-to-date with 'origin/master'.
+</pre></div></div></div> <div class="para" id="p-103">Notice that <code class="code-inline tex2jax_ignore">git</code> seems to know something about the state of your local <code class="code-inline tex2jax_ignore">master</code> in relation to the <code class="code-inline tex2jax_ignore">origin/master</code> in the copy on GitHub.  Let us check anyway.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">alice@work:~/papers/banking-paper$ </span><b>git pull
+</b>Already up-to-date.
+</pre></div></div></div> <div class="para" id="p-104">So Alice attempted to update her local <code class="code-inline tex2jax_ignore">master</code> branch from the definitive repository on GitHub, but there was nothing new to use as an update (her <code class="code-inline tex2jax_ignore">master</code> is <code class="code-inline tex2jax_ignore">up-to-date</code>).  As we suspected (or hoped!), Bob is still working on the technical details locally.  In case it was not obvious, we did not have to bother Bob with an email asking where he was with his task.  Now Alice is going to merge her <code class="code-inline tex2jax_ignore">intro</code> branch into <code class="code-inline tex2jax_ignore">master</code>, which will be a fast-forward merge since <code class="code-inline tex2jax_ignore">master</code> has not evolved beyond her original branch point for <code class="code-inline tex2jax_ignore">intro</code>.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">alice@work:~/papers/banking-paper$ </span><b>git merge intro
+</b>Fast-forward
+ introduction.txt | +++++++++++++
+ 1 file changed, 25 insertions(+), 0 deletions(-)
+ create mode 100644 introduction.txt
+</pre></div></div></div> <div class="para" id="p-105">Alice has incorporated her introduction to the <code class="code-inline tex2jax_ignore">master</code> branch, but now will make it part of the definitive repository with a <code class="code-inline tex2jax_ignore">push</code>.  Note that Alice is still on her <code class="code-inline tex2jax_ignore">master</code> branch.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">alice@work:~/papers/banking-paper$ </span><b>git push
+</b>Username for 'https://github.com': alice-jones
+Password for 'https://alice-jones@github.com': xxxxxxxxxx
+Counting objects: 3, done.
+Delta compression using up to 8 threads.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 287 bytes | 0 bytes/s, done.
+Total 3 (delta 0), reused 0 (delta 0)
+To https://github.com/alice-jones/banking-paper.git
+   80a9eb3..1aaedaf  master -&gt; master
+</pre></div></div></div> <div class="para" id="p-106">Notice that Alice must sign in to GitHub, since only she and Bob are allowed to modify the repository (the world can view it and copy it, not modify it).  So Alice has placed her introduction in the definitive repository without any additional coordination with Bob.  Time is important, so Alice initiates an issue on GitHub to discuss their recommendations, which will now interrupt Bob, but they need to form a plan.  However, without waiting for Bob’s reply, Alice creates a new branch off <code class="code-inline tex2jax_ignore">master</code> named <code class="code-inline tex2jax_ignore">last-chapter</code> where she simply adds an empty file named <code class="code-inline tex2jax_ignore">recommendations.txt</code>.  She repeats the steps above and with a fast-forward merge, updates her local <code class="code-inline tex2jax_ignore">master</code> and pushes it to the definitive repository on GitHub.  Alice can now clean up by deleting her <code class="code-inline tex2jax_ignore">intro</code> and <code class="code-inline tex2jax_ignore">last-chapter</code> branch pointers that have become obsolete.</div> <div class="para" id="p-107">Now that Alice has communicated with a public repository, known to the world, it is the right time to introduce a principle that we will illustrate subsequently.</div> <article class="principle theorem-like" id="principle-public-commits"><h4 class="heading">
+<span class="type">Principle</span><span class="space"> </span><span class="codenumber">3.1.2</span><span class="period">.</span><span class="space"> </span><span class="title">Never Alter a Public Commit.</span>
+</h4>
+<div class="para" id="p-108">Never, ever, alter in any way a commit that has been made available to anybody else.</div></article> <div class="para" id="p-109">We discussed the nature of commit hashes in <a href="commit-hashes.html" class="internal" title="Section 2.3: Commit Hashes">Section 2.3</a>.  We have seen how a local rebase changes commit hashes in <a href="" class="xref" data-knowl="./knowl/xref/hero-heroine-edit.html" title="Checkpoint 2.2.1: Hero and Heroine on Branches">Checkpoint 2.2.1</a>.  And we have a principle about a <code class="code-inline tex2jax_ignore">rebase</code> changing hashes, while a <code class="code-inline tex2jax_ignore">merge</code> does not (<a href="" class="xref" data-knowl="./knowl/xref/principle-rebase-merge.html" title="Principle 2.3.1: A Rebase Changes Hashes, a Merge Does Not">Principle 2.3.1</a>).  Alice can rebase her branch all she wants within her repository on her local computer, but the instant she pushes commits to the definitive repository, they become available to her co-author (Bob), and to the <em class="emphasis">entire world</em>.  The commit hash for each of these commits is a globally unique ID (<dfn class="terminology">GUID</dfn>).  There are ways to modify these public commits in the definitive repository, but this would be tantamount to chopping off somebody’s finger and replacing it with a new one with a different fingerprint.  Don’t do it!</div> <div class="para" id="p-110">Why not?  All of <code class="code-inline tex2jax_ignore">git</code>’s coordination is predicated on identical commits having identical ID (the commit hash).  In <a href="control.html" class="internal" title="Chapter 4: In Control">Chapter 4</a> we will expand our circle of contributors to anybody in the world (don’t panic, we will have a procedure for approving changes before they go into the definitive repository).  Manipulating a public commit will totally confuse <code class="code-inline tex2jax_ignore">git</code>, make a big mess, and infuriate your collaborators, whose copies of the repository are no longer consistent with your ill-advised action.  This may be the only advice that all the Internet <code class="code-inline tex2jax_ignore">git</code> commentators can agree on.  If you follow the procedures we are describing, this will never be a danger.  But when you push a commit to the master branch of the definitive repository and feel like you made a mistake, resist the temptation to go backwards locally and then do a “forced push” to the definitive repository.  You might get away with it for a while, but eventually you will regret it.  Just live with it (a misspelled commit message), or add another commit to fix your mistake (a grammatically poor sentence).  And forget we even mentioned the possibility of changing public commits.</div> <div class="para" id="p-111">Back to our exercise, now Bob has finished up his section, so he wants to make it part of the definitive repository.  He suspects Alice has finished the introduction, since she was eager to discuss the recommendations.  So, just like Alice, he is going to update his <code class="code-inline tex2jax_ignore">master</code> branch.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git checkout master
+</b>Switched to branch 'master'
+Your branch is up-to-date with 'origin/master'.
+</pre></div></div></div> <div class="para" id="p-112">Notice that this particular <code class="code-inline tex2jax_ignore">up-to-date</code> message is misleading.  Bob will really check with a pull.  Remember that Bob has a remote named <code class="code-inline tex2jax_ignore">origin</code>, with connection information for the definitive repository.  (Why doesn’t a pull require a login?)</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git pull
+</b>remote: Counting objects: 2, done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 2 (delta 0), reused 2 (delta 0), pack-reused 0
+Unpacking objects: 100% (2/2), done.
+From https://github.com/alice-jones/banking-paper
+   1aaedaf..1912c1b  master     -&gt; origin/master
+Updating 80a9eb3..1912c1b
+Fast-forward
+ introduction.txt    | +++++++++++++
+ recommendations.txt | 0
+ 2 files changed, 25 insertions(+), 0 deletions(-)
+ create mode 100644 introduction.txt
+ create mode 100644 recommendations.txt
+</pre></div></div></div> <div class="para" id="p-113">Bob just picked up Alice’s introduction section and empty recommendations section from the definitive repository.  That’s good.  Do you see the subtlety?  Think carefully about it for a minute, this is a major concept.  The branch pointer <code class="code-inline tex2jax_ignore">master</code> in Bob’s local repository just advanced two commits forward from the branch point of the <code class="code-inline tex2jax_ignore">vulnerable</code> branch he has been working on.  Bob sees:</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git show-branch
+</b>* [master] Empty chapter for recommendations
+ ! [vulnerable] Vulnerability section
+--
+*  [master] Empty chapter for recommendations
+*  [master^] Introduction
+ + [vulnerable] Vulnerability section
+*+ [master~2] Initial commit
+</pre></div></div></div> <div class="para" id="p-114">Before Bob pushes his technical section, he will rebase his <code class="code-inline tex2jax_ignore">vulnerable</code> branch onto <code class="code-inline tex2jax_ignore">master</code>.  This would normally risk a <dfn class="terminology">merge conflict</dfn>, but he knows Alice has work only in <code class="code-inline tex2jax_ignore">introduction.txt</code>, his new work is only in <code class="code-inline tex2jax_ignore">vulnerability.txt</code>, and <code class="code-inline tex2jax_ignore">recommendations.txt</code> is empty.  So Bob switches to <code class="code-inline tex2jax_ignore">vulnerable</code>, rebases onto <code class="code-inline tex2jax_ignore">master</code>, switches to <code class="code-inline tex2jax_ignore">master</code>, merges vulnerable into <code class="code-inline tex2jax_ignore">master</code> (which is a fast-forward merge, as expected), pushes <code class="code-inline tex2jax_ignore">master</code> to <code class="code-inline tex2jax_ignore">origin/master</code>, and cleans up by deleting the obsolete <code class="code-inline tex2jax_ignore">vulnerable</code> branch pointer.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git checkout vulnerable
+</b>Switched to branch 'vulnerable'
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git rebase master
+</b>First, rewinding head to replay your work on top of it...
+Applying: Vulnerability section
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git checkout master
+</b>Switched to branch 'master'
+Your branch is up-to-date with 'origin/master'.
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git merge vulnerable
+</b>Updating 1912c1b..bceacaa
+Fast-forward
+ vulnerability.txt | +++++++++++++
+ 1 file changed, 90 insertions(+), 0 deletions(-)
+ create mode 100644 vulnerability.txt
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git push
+</b>Username for 'https://github.com': bob-smith
+Password for 'https://bob-smith@github.com': xxxxxxxxxxx
+Counting objects: 2, done.
+Delta compression using up to 8 threads.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (2/2), 279 bytes | 0 bytes/s, done.
+Total 2 (delta 1), reused 0 (delta 0)
+To https://github.com/alice-jones/banking-paper.git
+   1912c1b..bceacaa  master -&gt; master
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git branch -d vulnerable
+</b>Deleted branch vulnerable (was bceacaa).
+</pre></div></div></div> <div class="para" id="p-115">That looks complicated, but you will do it over and over if you collaborate with this model.  Update master from the definitive repository, rebase (advance) your working branch to the tip of master, fast-forward merge your working branch into your local master, then push your improved master to the definitive repository.  The clear and present danger here is to forget the first step, updating your master.  You may have little idea what has happened to the definitive repository if you have had your head down working, so you need to <em class="emphasis">always</em> remember to update before interacting with the definitive repository.</div></article><div class="para" id="p-116">Where are we now?  Alice and Bob both have the same introduction, and they both have an empty section destined to hold recommendations.  Bob has pushed his technical section to the definitive repository, just now.  However, Alice does not yet have the technical section on the vulnerability.  Notice that at any time, Alice (or Bob) can make a commit on their present branch (so their working directory is clean), checkout <code class="code-inline tex2jax_ignore">master</code>, and pull <code class="code-inline tex2jax_ignore">origin/master</code> from the definitive repository.  This will likely advance the branch pointer for <code class="code-inline tex2jax_ignore">master</code> but there is no harm in that at all.  It is good, since now Alice’s local master has the latest changes from the definitive repository and she can see how the project is progressing.</div>
+<div class="para" id="p-117">Alice can return to her working branch, <em class="emphasis">exactly</em> as it was after she switched away from it.  <em class="emphasis">At any time</em>, she can <em class="emphasis">elect</em> to rebase her working branch on a new tip of the <code class="code-inline tex2jax_ignore">master</code> branch.  And it would be best practice to rebase frequently and perhaps only encounter minor, easily resolvable merge conflicts regularly, rather than a head-in-the-sand approach that waits to do a single massive rebase before adding to the definitive repository.  Even better would be to rebase onto an updated master immediately and then push immediately.  Work can continue on a fresh local branch.  That feels like a principle.</div>
+<article class="principle theorem-like" id="principle-rebase-often"><h3 class="heading">
+<span class="type">Principle</span><span class="space"> </span><span class="codenumber">3.1.3</span><span class="period">.</span><span class="space"> </span><span class="title">Rebase Working Branches Often.</span>
+</h3>
+<div class="para" id="p-118">Frequently rebase private working branches onto an up-to-date master branch.</div></article><div class="para" id="p-119">What does “private” mean here?  We have seen that commit hashes form a chain of repeated hashes all the way back to the root commit (<a href="commit-hashes.html" class="internal" title="Section 2.3: Commit Hashes">Section 2.3</a>), and that we can identify commits by the leading digits of a commit hash.  Also, a rebase will always change some commit hashes (<a href="" class="xref" data-knowl="./knowl/xref/principle-rebase-merge.html" title="Principle 2.3.1: A Rebase Changes Hashes, a Merge Does Not">Principle 2.3.1</a>).  So while the present principle advocates frequent rebases, never perform a rebase that changes a commit hash that has been made available to somebody else.  This is the advice contained in <a href="" class="xref" data-knowl="./knowl/xref/principle-public-commits.html" title="Principle 3.1.2: Never Alter a Public Commit">Principle 3.1.2</a>, and now could be a good time to back and re-read the discussion that follows it.</div>
+<div class="para" id="p-120">We have seen how to pull from the <code class="code-inline tex2jax_ignore">master</code> branch of the definitive repository, and how to push commits to the <code class="code-inline tex2jax_ignore">master</code> branch of the definitive repository.  So we have the tools for two-way communication between repositories.  We can pull from public repositories at will, but need permission to push to repositories where we are trusted to make unilateral changes.</div></section></div>
+<div class="ptx-content-footer">
+<a class="previous-button button" href="friends.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-5.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="338 3000 8772 6866"><g style="stroke-width:.025in; stroke:black; fill:none"><polyline points="472,3590 472,9732 " style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png"></a>
+</div>
+</body>
+</html>

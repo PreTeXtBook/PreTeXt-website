@@ -1,0 +1,3 @@
+# Static website content is served exactly as recovered, so git
+# must not convert its line endings (core.autocrlf, for example)
+static/** -text

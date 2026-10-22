@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Conflicting Edits</title>
+<meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="Git for Authors">
+<meta property="book:author" content="Robert A. Beezer">
+<meta property="book:author" content="David Farmer">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "https://pretextbook.org/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="https://pretextbook.org/js/0.32/pretext_search.js"></script><link href="https://pretextbook.org/css/0.82/pretext_search.css" rel="stylesheet" type="text/css">
+<script>js_version = 0.32</script><script src="https://pretextbook.org/js/lib/jquery.min.js"></script><script src="https://pretextbook.org/js/lib/jquery.sticky.js"></script><script src="https://pretextbook.org/js/lib/jquery.espy.min.js"></script><script src="https://pretextbook.org/js/0.32/pretext.js"></script><script>miniversion=0.1</script><script src="https://pretextbook.org/js/0.32/pretext_add_on.js?x=1"></script><script src="https://pretextbook.org/js/0.32/user_preferences.js"></script><script src="https://pretextbook.org/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/dejavu-serif" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="https://pretextbook.org/css/0.82/pretext.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/pretext_add_on.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/shell_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/banner_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/navbar_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/toc_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/knowls_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/style_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/colors_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/setcolors.css" rel="stylesheet" type="text/css">
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner">
+<a id="logo-link" class="logo-link" target="_blank" href=""></a><div class="title-container">
+<h1 class="heading"><a href="git-for-authors.html"><span class="title">Git for Authors</span></a></h1>
+<p class="byline">Robert A. Beezer, David Farmer</p>
+</div>
+</div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"></span><span class="treebuttons"><a class="previous-button button" href="section-4.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="friends.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="control.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1"><ul class="structural contains-active toc-item-list">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter-1.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="colophon-1.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="preface-1.html" class="internal"><span class="title">How to Read This Book</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="introduction.html" class="internal"><span class="codenumber">1</span> <span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="solo.html" class="internal"><span class="codenumber">2</span> <span class="title">All By Yourself</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Commits</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Branches</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="commit-hashes.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Commit Hashes</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="friends.html" class="internal"><span class="codenumber">3</span> <span class="title">With a Few Friends</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-4.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Collaborating across Time and Space</span></a></div></li>
+<li class="toc-item toc-section active"><div class="toc-title-box"><a href="section-5.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Conflicting Edits</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="control.html" class="internal"><span class="codenumber">4</span> <span class="title">In Control</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-6.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Creating a Pull Request</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-7.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Reviewing and Accepting a Pull Request</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="merge-conflict.html" class="internal"><span class="codenumber">5</span> <span class="title">Merge Conflicts</span></a></div></li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="branch-management.html" class="internal"><span class="codenumber">6</span> <span class="title">(*) Branch Management</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="oops.html" class="internal"><span class="codenumber">7</span> <span class="title">(*) Oops!</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-section"><div class="toc-title-box"><a href="section-8.html" class="internal"><span class="codenumber">7.1</span> <span class="title">That is So Messed Up</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="miscellany.html" class="internal"><span class="codenumber">8</span> <span class="title">Git Miscellany</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-9.html" class="internal"><span class="codenumber">8.1</span> <span class="title">(*) Word Diff</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-10.html" class="internal"><span class="codenumber">8.2</span> <span class="title">(*) Impersonating a Commiter</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="the-stash.html" class="internal"><span class="codenumber">8.3</span> <span class="title">The Stash</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="tag-sign.html" class="internal"><span class="codenumber">8.4</span> <span class="title">(*) Tagging Releases, Signing a Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-13.html" class="internal"><span class="codenumber">8.5</span> <span class="title">(*) Who Did What, and When?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-14.html" class="internal"><span class="codenumber">8.6</span> <span class="title">(*) Where Did it All Go Wrong?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-15.html" class="internal"><span class="codenumber">8.7</span> <span class="title">(*) File Management</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-16.html" class="internal"><span class="codenumber">8.8</span> <span class="title">(*) Binary Files</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-17.html" class="internal"><span class="codenumber">8.9</span> <span class="title">(*) Everything: The reflog</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="readme.html" class="internal"><span class="codenumber">8.10</span> <span class="title">(*) README on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-19.html" class="internal"><span class="codenumber">8.11</span> <span class="title">(*) Log Display Options</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="parting-shot.html" class="internal"><span class="codenumber">9</span> <span class="title">Parting Shot</span></a></div></li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="git-start.html" class="internal"><span class="codenumber">A</span> <span class="title">Getting Started with Git</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-20.html" class="internal"><span class="codenumber">A.1</span> <span class="title">Installing Command-Line Git</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-21.html" class="internal"><span class="codenumber">A.2</span> <span class="title">Configuring Git the First Time</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-22.html" class="internal"><span class="codenumber">A.3</span> <span class="title">Initializing a Git Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-23.html" class="internal"><span class="codenumber">A.4</span> <span class="title">Ignore Temporary Files</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="github-start.html" class="internal"><span class="codenumber">B</span> <span class="title">Getting Started with GitHub</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-24.html" class="internal"><span class="codenumber">B.1</span> <span class="title">Make An Account</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="new-github-repo.html" class="internal"><span class="codenumber">B.2</span> <span class="title">Creating a New Repository on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-collaborators.html" class="internal"><span class="codenumber">B.3</span> <span class="title">Adding Collaborators to a GitHub Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-clone.html" class="internal"><span class="codenumber">B.4</span> <span class="title">Copying a GitHub Repository (Forks, Clones)</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="quick-reference.html" class="internal"><span class="codenumber">C</span> <span class="title">Quick Reference</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-contributors.html" class="internal"><span class="codenumber">D</span> <span class="title">Cheat sheet for contributing to a project</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-overlord.html" class="internal"><span class="codenumber">E</span> <span class="title">Cheat sheet for managing pull requests</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="principle-list.html" class="internal"><span class="codenumber">F</span> <span class="title">List of Principles</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="resources.html" class="internal"><span class="title">Resources</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="section-5"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space"> </span><span class="codenumber">3.2</span><span class="space"> </span><span class="title">Conflicting Edits</span>
+</h2>
+<div class="para" id="p-121">Let us do one more exercise with Alice and Bob.</div>
+<article class="exercise exercise-like" id="exercise-5"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space"> </span><span class="codenumber">3.2.1</span><span class="period">.</span><span class="space"> </span><span class="title">Alice and Bob Edit Simultaneously.</span>
+</h3>
+<div class="para" id="p-122">With agreement about the recommendations, and in a rush, both Alice and Bob are going to simultaneously perform conflicting edits in the recommendations section.  We will purposely engineer a merge conflict as an exercise, so follow the instructions carefully.</div> <div class="para" id="p-123">Alice should make a new branch, named <code class="code-inline tex2jax_ignore">rec</code>, for her work on the recommendations.  She should write three short paragraphs in <code class="code-inline tex2jax_ignore">recommendations.txt</code>, separated by blank lines, and she should commit those changes on her branch.  Bob should make a new branch, named <code class="code-inline tex2jax_ignore">recommend</code>, and should also author three short paragraphs in <code class="code-inline tex2jax_ignore">recommendations.txt</code>, separated by blank lines, and he should commit those changes on his branch.  However, Alice and Bob should collude (outside of GitHub) to have identical first and third paragraphs, but radically different second paragraphs.  Of course, this is unrealistic, but this makes the exercise work.  If you put Alice’s name into her second paragraph someplace, and put Bob’s name into his second paragraph, the exercise will be even more informative.</div> <div class="para" id="p-124">We will let Alice go first, since she got a head-start on Bob originally and she does not yet have the section with the technical details of the vulnerability.  Alice updates her <code class="code-inline tex2jax_ignore">master</code> branch from the definitive repository (<code class="code-inline tex2jax_ignore">origin/master</code>), and in doing so, she will pickup Bob’s technical section.  Then she should rebase her <code class="code-inline tex2jax_ignore">rec</code> branch onto master, which will go smoothly.  Then she merges <code class="code-inline tex2jax_ignore">rec</code> into her local <code class="code-inline tex2jax_ignore">master</code> (which will be a fast-forward merge) and push the improved <code class="code-inline tex2jax_ignore">master</code> to <code class="code-inline tex2jax_ignore">origin/master</code>.</div> <div class="para" id="p-125">So the definitive repository has Alice’s recommendation section, while Bob’s recommendations are still local to his repository, and <code class="code-inline tex2jax_ignore">origin/master</code> has advanced beyond Bob’s local <code class="code-inline tex2jax_ignore">master</code>.  Here is the transcript for Bob (again).</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git checkout master
+</b>Switched to branch 'master'
+Your branch is up-to-date with 'origin/master'.
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git pull
+</b>remote: Counting objects: 3, done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 1), reused 3 (delta 1), pack-reused 0
+Unpacking objects: 100% (3/3), done.
+From https://github.com/alice-jones/banking-paper
+   bceacaa..b7abe18  master     -&gt; origin/master
+Updating bceacaa..b7abe18
+Fast-forward
+ recommendations.txt | 5 +++++
+ 1 file changed, 5 insertions(+)
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git checkout recommend
+</b>Switched to branch 'recommend'
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git rebase master
+</b>First, rewinding head to replay your work on top of it...
+Applying: Bob recommends
+Using index info to reconstruct a base tree...
+M       recommendations.txt
+Falling back to patching base and 3-way merge...
+Auto-merging recommendations.txt
+CONFLICT (content): Merge conflict in recommendations.txt
+Failed to merge in the changes.
+Patch failed at 0001 Bob recommends
+The copy of the patch that failed is found in:
+   ~/publications/banking-paper/.git/rebase-apply/patch
+
+When you have resolved this problem, run "git rebase --continue".
+If you prefer to skip this patch, run "git rebase --skip" instead.
+To check out the original branch and stop rebasing, run "git rebase --abort".
+</pre></div></div></div> <div class="para" id="p-126">Boom!  The scariest thing that can happen in <code class="code-inline tex2jax_ignore">git</code>.  But you know we engineered this conflict to happen and we are not going to panic.  (If you do want to panic, try <code class="code-inline tex2jax_ignore">git rebase --abort</code> as suggested and when you collect yourself and settle down, come back to try the <code class="code-inline tex2jax_ignore">rebase</code> again.)</div> <div class="para" id="p-127">Your hint about where the conflict lies is in the line<pre class="code-block tex2jax_ignore">CONFLICT (content): Merge conflict in recommendations.txt
+</pre>Details on resolving conflicts are in <a href="merge-conflict.html" class="internal" title="Chapter 5: Merge Conflicts">Chapter 5</a> so head there for details on what to do now, specifically see the instructions for a “rebase conflict” in <a href="" class="xref" data-knowl="./knowl/xref/resolving-rebase-conflict.html" title="List 5.0.1: Resolving a Rebase Conflict">List 5.0.1</a>.  Briefly, Bob will open <code class="code-inline tex2jax_ignore">recommendations.txt</code> in his editor and see the two different second paragraphs adjacent to each other, with Alice’s official second paragraph first, and his proposed second paragraph afterwards.  Now there is no notion of official or not, Bob and Alice are equals.  But Alice got there first, so Bob has the responsibility to decide which paragraph to keep, or to keep both, and in what order.  If Alice does not like Bob’s decisions, they can do another round of changes (perhaps after some discussion on a GitHub issue, including commit hashes in the discussion to reference the details of any disagreement).</div> <div class="para" id="p-128">Done resolving the conflict, Bob’s <code class="code-inline tex2jax_ignore">recommend</code> branch now comes off the tip of master and is positioned for a fast-forward merge that he can then push to <code class="code-inline tex2jax_ignore">origin/master</code>.</div> <div class="sidebyside"><div class="sbsrow" style="margin-left:0%;margin-right:0%;"><div class="sbspanel top" style="width:100%;"><pre class="console"><span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git show-branch
+</b>! [master] Recs by Alice
+ * [recommend] Bob recommends
+--
+ * [recommend] Bob recommends
++* [master] Recs by Alice
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git checkout master
+</b>Switched to branch 'master'
+Your branch is up-to-date with 'origin/master'.
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git merge recommend
+</b>Updating b7abe18..3bd7a4a
+Fast-forward
+ recommendations.txt | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git push
+</b>Username for 'https://github.com': bob-smith
+Password for 'https://bob-smith@github.com': xxxxxxxx
+Counting objects: 3, done.
+Delta compression using up to 8 threads.
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 346 bytes | 0 bytes/s, done.
+Total 3 (delta 1), reused 0 (delta 0)
+To https://github.com/alice-jones/banking-paper.git
+   b7abe18..3bd7a4a  master -&gt; master
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git branch -d recommend
+</b>Deleted branch recommend (was 3bd7a4a).
+<span class="prompt unselectable">bob@laptop:~/publications/banking-paper$ </span><b>git show-branch
+</b>[master] Bob recommends
+</pre></div></div></div> <div class="para" id="p-129">Of course, now Alice does not have the edits Bob made when adding his recommendations and resolving the conflict in the rebase.  But by now this should be routine. Alice just pulls from <code class="code-inline tex2jax_ignore">origin/master</code> and is up-to-date.  Now, all three repositories have exactly the same changes on their respective <code class="code-inline tex2jax_ignore">master</code> branches.</div></article><div class="para" id="p-130">After these two exercises, Alice and Bob have a joint paper that they are ready to upload to the arXiv.  They can <dfn class="terminology">tag</dfn> the final commit with the identification information and revision number the arXiv assigns, they can digitally <dfn class="terminology">sign</dfn> the tag with their GPG keys, attesting to the genuineness of the work (<a href="tag-sign.html" class="internal" title="Section 8.4: (*) Tagging Releases, Signing a Repository">Section 8.4</a>).  Because the commit hashes are chained, any tampering with any of the commits will break the digital signature.  The commit hash for this tag could be good information to include at the arXiv site as well.</div></section></div>
+<div class="ptx-content-footer">
+<a class="previous-button button" href="section-4.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="control.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="338 3000 8772 6866"><g style="stroke-width:.025in; stroke:black; fill:none"><polyline points="472,3590 472,9732 " style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png"></a>
+</div>
+</body>
+</html>

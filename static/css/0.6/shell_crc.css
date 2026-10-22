@@ -1,0 +1,432 @@
+/*******************************************************************************
+ * shell_X.css controls the overall arrangement of the blocks on the page.
+ *******************************************************************************
+ *
+ * Author: Thomas Shemanske
+ *
+ *******************************************************************************
+ */
+
+/* The overall structure is
+  html
+    head
+    body.pretext
+      header#ptx-masthead
+      nav#ptx-navbar
+      div.ptx-page
+        div.sidebar
+          nav#ptx-toc
+        main.ptx-main
+          div.ptx-content
+          div.ptx-content-footer
+      div.ptx-page-footer
+*/
+
+/*  Supplied by colors_bluegreen_grey.css  */
+/*
+:root{
+  --bluegreen: hsl(192, 98%, 23%);
+  --bodytitle: var(--bluegreen);
+  --bodysubtitle: var(--bluegreen);
+}
+*/
+
+
+/* Elements introduced in order of appearance */
+
+/* .ptx-container  */
+body.pretext {
+/*
+    position: relative;
+*/
+    max-width: 904px;  /* To match PreTeXt */
+    margin: 0 auto 0 auto;  /* centered content */
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* .ptx-masthead-wrapper  */
+#ptx-masthead {
+    border: 2px solid #ddd;
+    border-bottom: none;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    /*     overflow: hidden;*/  /* otherwise the rounded corners are not visible */
+    z-index: 100;
+}
+#ptx-masthead {
+    position: relative;
+    background: #fafafa;
+    min-height: inherit;
+    box-shadow: none;
+}
+#ptx-masthead {
+    max-width: 904px;
+    border-right: 1px solid #bababa;
+}
+@media only screen and (min-width: 600px) {
+    /*   .ptx-masthead-wrapper {*/
+    #ptx-masthead {
+        z-index: 100;
+    }
+}
+#ptx-masthead .searchbox {
+   bottom: 2px;
+   margin-right: -19px;
+}
+
+/* .ptx-main-wrapper  */
+.ptx-page {
+    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1.0em;
+  min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto;
+    grid-template-areas:
+        "toc main-content"
+        "toc content-footer";
+}
+.ptx-content {
+  min-height: 50vh;
+}
+
+/* MH-toc dropdown Content (Hidden by Default) */
+#ptx-sidebar {
+    position: sticky;
+    top: 34px;
+    background-color: #f1f1f1;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    width: 240px;
+    max-height: 100vh;
+    height: 100vh;
+    grid-area: toc;
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 3;
+
+/*
+    overflow-y: auto;
+    overflow-x: hidden;
+*/
+    border: 2px solid var(--bluegreen);
+    border-radius:5px;
+    z-index: 1;
+}
+
+/* .ptx-main-content  */
+.ptx-page > .ptx-main {
+    grid-area: main-content;
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+    justify-self: start;
+    max-width: 664px;
+    width: 97vw;
+    transition: 0s;
+    padding: 0;
+    margin: 0;
+    z-index: 0;  /* Added so horizontal scrollbars in content don't bleed into TOC dropdown */
+    //    overflow-y: auto;
+    //    border: 2px solid green;
+}
+
+@media only screen and (min-width: 500px) {
+    .ptx-page > .ptx-main {
+	margin: 0;
+	max-width: 664px;
+	width: min(100vw,664px);
+	justify-self: center;
+	/*      width: 570px; @ 810px */
+    }
+
+}
+.ptx-page > .ptx-main > .ptx-content {
+    margin-left: 2em;
+}
+
+/* Content footer wrapper playground */
+
+.pretext .ptx-page .ptx-content-footer {
+    display: grid;
+    max-width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+        "content-footer-prev content-footer-top content-footer-next";
+    margin-left: 32px;
+    margin-top: 30px;
+}
+
+.ptx-content-footer .previous-button {
+    grid-area: content-footer-prev;
+
+    justify-self: start;
+    align-self: center;
+    margin: 20px;
+    padding: 5px;
+
+    display: inline-block;
+    height: 32px;
+    color: var(--bodytitle);
+    font-family: inherit; 
+    text-align: center;
+    font-size: .8em; 
+    font-weight: 700;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: #eee;
+    border-radius: 4px;
+    border: 1px solid #888;
+    cursor: pointer;
+    box-sizing: border-box;
+
+}
+
+.ptx-content-footer .previous-button:hover{
+    background-color: #fafafa;
+    color: #888;
+}
+
+
+.ptx-content-footer .previous-button .name{
+    margin-left: 2px;
+    padding-right: 5px;
+}
+
+.ptx-content-footer .previous-button .icon{
+    padding-left: 5px;
+} 
+
+.ptx-content-footer .top-button{
+    grid-area: content-footer-top;
+    justify-self: center;
+    align-self: center;
+    margin: 20px;
+    padding: 5px;
+
+    display: inline-block;
+    height: 32px;
+    color: var(--bodytitle);
+    font-family: inherit; 
+    text-align: center;
+    font-size: .8em; 
+    font-weight: 700;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: #eee;
+    border-radius: 4px;
+    border: 1px solid #888;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.ptx-content-footer .top-button:hover{
+    background-color: #fafafa;
+    color: #888;
+}
+
+    color: #888;
+}
+
+.ptx-content-footer .top-button .name{
+    margin-left: 2px;
+    padding-right: 5px;
+
+}
+
+.ptx-content-footer .top-button .icon{
+    padding-left: 5px;
+} 
+
+.ptx-content-footer .next-button {
+    grid-area: content-footer-next;
+    justify-self: end;
+    align-self: center;
+    margin: 20px;
+    padding: 5px;
+
+    display: inline-block;
+    height: 32px;
+    color:  var(--bodytitle);
+    font-family: inherit; 
+    text-align: center;
+    font-size: .8em; 
+    font-weight: 700;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: #eee;
+    border-radius: 4px;
+    border: 1px solid #888;
+    cursor: pointer;
+    box-sizing: border-box;
+
+
+}
+
+.ptx-content-footer .next-button:hover{
+    background-color: #fafafa;
+    color: #888;
+}
+
+.ptx-content-footer .next-button .name{
+    margin-right: 2px;
+    padding-left: 5px
+
+}
+
+.ptx-content-footer .next-button .icon{
+    padding-right:5px;
+} 
+
+/* Page footer wrapper playground */
+.ptx-page-footer {
+    display: grid;
+    max-width: 100%;
+/*
+    grid-template-columns: 1.1fr .68fr 1fr;
+*/
+    grid-template-columns: 1fr 1fr 0.7fr;
+/*
+    grid-template-areas:
+        "page-footer-feedback page-footer-pretext page-footer-runestone  page-footer-mathjax";
+*/
+    grid-template-areas:
+        "page-footer-pretext page-footer-runestone  page-footer-mathjax";
+    margin-top: 30px;
+    margin-bottom: 40px;
+    border-top: 2px solid var(--bodytitle);
+}
+
+.ptx-page-footer .feedback-link{
+    grid-area: page-footer-feedback;
+    justify-self: start;
+    align-self: center;
+    margin-top: 30px;
+
+
+    margin-left: 10px;
+    padding: 10px 20px 15px 20px;
+    height: 40px;
+    color: var(--bodytitle);
+    font-family: inherit; 
+    text-align: center;
+    font-size: .8em; 
+    font-weight: 700;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: #eee;
+    border-radius: 4px;
+    border: 1px solid #888;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.ptx-page-footer .feedback-link:hover{
+    background-color: #fafafa;
+    color: #888;
+}
+
+.ptx-page-footer  .pretext-link,
+.ptx-page-footer  .runestone-link{
+/*
+    grid-area: page-footer-pretext;
+*/
+    align-self: center;
+    margin-top: 30px;
+    color: var(--bodytitle);
+}
+.ptx-page-footer .pretext-link,
+.ptx-page-footer .feedback-link + .pretext-link{
+    grid-area: page-footer-pretext;
+}
+.ptx-page-footer .pretext-link + .runestone-link {
+    grid-area: page-footer-runestone;
+}
+
+
+.ptx-page-footer  .pretext-link .name,
+.ptx-page-footer  .runestone-link .name {
+    display: grid;
+/*
+    justify-self: center;
+*/
+    text-align: center;
+    font-size: .9em; 
+    font-weight: 700;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5em;
+/*
+    padding-left: 8px;
+*/
+}
+
+.ptx-page-footer  .pretext-link .logo,
+.ptx-page-footer  .runestone-link .logo {
+    display: grid;
+    justify-item: center;
+    align-items: center;
+    height: 40px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.ptx-page-footer .mathjax-logo {
+    grid-area: page-footer-mathjax;
+    display: block;
+    justify-self: end;
+    margin-top: 35px;
+    margin-right: 10px;
+    padding: 0px;
+
+}
+
+.ptx-page-footer .mathjax-logo .img {
+    /* No luck resizing */
+}
+
+.pretext #ptx-sidebar.visible {
+  display: block;
+}
+
+@media only screen and (max-width: 800px) {
+
+  .pretext #ptx-sidebar {
+    display: none;
+  }
+    .ptx-page-footer {
+	grid-template-columns: 1.25fr .9fr 1fr;
+	margin-bottom: 80px;
+    }
+
+
+    .ptx-page-footer  .pretext-link .name,
+    .ptx-page-footer  .runestone-link .name {
+	display: grid;
+	justify-self: center;
+	font-size: .9em; 
+	font-weight: 600;
+	text-transform: uppercase;
+    }
+
+    .ptx-page-footer  .pretext-link .logo,
+    .ptx-page-footer  .runestone-link .logo {
+	display: none;
+    }
+
+
+}
+

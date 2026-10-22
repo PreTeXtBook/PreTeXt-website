@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Creating a Pull Request</title>
+<meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="Git for Authors">
+<meta property="book:author" content="Robert A. Beezer">
+<meta property="book:author" content="David Farmer">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "https://pretextbook.org/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="https://pretextbook.org/js/0.32/pretext_search.js"></script><link href="https://pretextbook.org/css/0.82/pretext_search.css" rel="stylesheet" type="text/css">
+<script>js_version = 0.32</script><script src="https://pretextbook.org/js/lib/jquery.min.js"></script><script src="https://pretextbook.org/js/lib/jquery.sticky.js"></script><script src="https://pretextbook.org/js/lib/jquery.espy.min.js"></script><script src="https://pretextbook.org/js/0.32/pretext.js"></script><script>miniversion=0.1</script><script src="https://pretextbook.org/js/0.32/pretext_add_on.js?x=1"></script><script src="https://pretextbook.org/js/0.32/user_preferences.js"></script><script src="https://pretextbook.org/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/dejavu-serif" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="https://pretextbook.org/css/0.82/pretext.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/pretext_add_on.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/shell_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/banner_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/navbar_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/toc_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/knowls_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/style_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/colors_default.css" rel="stylesheet" type="text/css">
+<link href="https://pretextbook.org/css/0.82/setcolors.css" rel="stylesheet" type="text/css">
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner">
+<a id="logo-link" class="logo-link" target="_blank" href=""></a><div class="title-container">
+<h1 class="heading"><a href="git-for-authors.html"><span class="title">Git for Authors</span></a></h1>
+<p class="byline">Robert A. Beezer, David Farmer</p>
+</div>
+</div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"></span><span class="treebuttons"><a class="previous-button button" href="control.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="control.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-7.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1"><ul class="structural contains-active toc-item-list">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter-1.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="colophon-1.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="preface-1.html" class="internal"><span class="title">How to Read This Book</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="introduction.html" class="internal"><span class="codenumber">1</span> <span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="solo.html" class="internal"><span class="codenumber">2</span> <span class="title">All By Yourself</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Commits</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Branches</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="commit-hashes.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Commit Hashes</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="friends.html" class="internal"><span class="codenumber">3</span> <span class="title">With a Few Friends</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-4.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Collaborating across Time and Space</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-5.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Conflicting Edits</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="control.html" class="internal"><span class="codenumber">4</span> <span class="title">In Control</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section active"><div class="toc-title-box"><a href="section-6.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Creating a Pull Request</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-7.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Reviewing and Accepting a Pull Request</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="merge-conflict.html" class="internal"><span class="codenumber">5</span> <span class="title">Merge Conflicts</span></a></div></li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="branch-management.html" class="internal"><span class="codenumber">6</span> <span class="title">(*) Branch Management</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="oops.html" class="internal"><span class="codenumber">7</span> <span class="title">(*) Oops!</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-section"><div class="toc-title-box"><a href="section-8.html" class="internal"><span class="codenumber">7.1</span> <span class="title">That is So Messed Up</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="miscellany.html" class="internal"><span class="codenumber">8</span> <span class="title">Git Miscellany</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-9.html" class="internal"><span class="codenumber">8.1</span> <span class="title">(*) Word Diff</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-10.html" class="internal"><span class="codenumber">8.2</span> <span class="title">(*) Impersonating a Commiter</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="the-stash.html" class="internal"><span class="codenumber">8.3</span> <span class="title">The Stash</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="tag-sign.html" class="internal"><span class="codenumber">8.4</span> <span class="title">(*) Tagging Releases, Signing a Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-13.html" class="internal"><span class="codenumber">8.5</span> <span class="title">(*) Who Did What, and When?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-14.html" class="internal"><span class="codenumber">8.6</span> <span class="title">(*) Where Did it All Go Wrong?</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-15.html" class="internal"><span class="codenumber">8.7</span> <span class="title">(*) File Management</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-16.html" class="internal"><span class="codenumber">8.8</span> <span class="title">(*) Binary Files</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-17.html" class="internal"><span class="codenumber">8.9</span> <span class="title">(*) Everything: The reflog</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="readme.html" class="internal"><span class="codenumber">8.10</span> <span class="title">(*) README on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-19.html" class="internal"><span class="codenumber">8.11</span> <span class="title">(*) Log Display Options</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter"><div class="toc-title-box"><a href="parting-shot.html" class="internal"><span class="codenumber">9</span> <span class="title">Parting Shot</span></a></div></li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="git-start.html" class="internal"><span class="codenumber">A</span> <span class="title">Getting Started with Git</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-20.html" class="internal"><span class="codenumber">A.1</span> <span class="title">Installing Command-Line Git</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-21.html" class="internal"><span class="codenumber">A.2</span> <span class="title">Configuring Git the First Time</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-22.html" class="internal"><span class="codenumber">A.3</span> <span class="title">Initializing a Git Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-23.html" class="internal"><span class="codenumber">A.4</span> <span class="title">Ignore Temporary Files</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="github-start.html" class="internal"><span class="codenumber">B</span> <span class="title">Getting Started with GitHub</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-24.html" class="internal"><span class="codenumber">B.1</span> <span class="title">Make An Account</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="new-github-repo.html" class="internal"><span class="codenumber">B.2</span> <span class="title">Creating a New Repository on GitHub</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-collaborators.html" class="internal"><span class="codenumber">B.3</span> <span class="title">Adding Collaborators to a GitHub Repository</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="github-clone.html" class="internal"><span class="codenumber">B.4</span> <span class="title">Copying a GitHub Repository (Forks, Clones)</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="quick-reference.html" class="internal"><span class="codenumber">C</span> <span class="title">Quick Reference</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-contributors.html" class="internal"><span class="codenumber">D</span> <span class="title">Cheat sheet for contributing to a project</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="cheat-sheet-overlord.html" class="internal"><span class="codenumber">E</span> <span class="title">Cheat sheet for managing pull requests</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="principle-list.html" class="internal"><span class="codenumber">F</span> <span class="title">List of Principles</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="resources.html" class="internal"><span class="title">Resources</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="section-6"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space"> </span><span class="codenumber">4.1</span><span class="space"> </span><span class="title">Creating a Pull Request</span>
+</h2>
+<div class="para" id="p-136">A <dfn class="terminology">pull request</dfn> is a way for a contributor to provide changes to your project, such as new material, suggestions for changes, or corrections, in an “embargoed” way.  This is perfect when the collaborator is a junior partner in your project, or even a total stranger.  As an overlord you retain control, and as a contributor you have total freedom to craft your contribution exactly as you think it should be, and to make it extremely easy for an overlord to accept.  For the rest of this section, we will stop supposing the project is yours, but instead, we adopt the point-of-view of a collaborator.  Here is the suggested setup.</div>
+<ul class="disc">
+<li id="li-8"><div class="para" id="p-137">As in <a href="friends.html" class="internal" title="Chapter 3: With a Few Friends">Chapter 3</a> there is one “definitive” version of the project as a <code class="code-inline tex2jax_ignore">git</code> repository.  It resides on GitHub (see <a href="github-start.html" class="internal" title="Appendix B: Getting Started with GitHub">Appendix B</a>).  One or more people have control over the definitive repository (the overlords).  You do not need to know who the overlords are.  Everyone’s goal is to have their changes become part of the definitive repository.</div></li>
+<li id="li-9"><div class="para" id="p-138">Every person who wants to contribute to the project has a <dfn class="terminology">fork</dfn>, which is a <code class="code-inline tex2jax_ignore">git</code> repository under their own personal account on GitHub.  (Those mysterious people who have control over the definitive repository:  they also have their own forks in their own GitHub accounts.)  A fork is a copy of the definitive repository, and your fork is completely under your control.</div></li>
+<li id="li-10"><div class="para" id="p-139">Everyone who wants to contribute to the project also has a copy of their fork on their own computer.  (We now know of three copies of the project: definitive, your fork on GitHub, your fork on your computer.)  We will refer to this as “the version on your laptop,” although your computer might be a desktop machine, or something in the cloud, or something else.  (The technical term for “version on your laptop” is <dfn class="terminology">clone</dfn>, but we will not use that terminology. Keep in mind that the version on your laptop was copied from your fork, not from the definitive repository.)</div></li>
+<li id="li-11">
+<div class="para" id="p-140">The repository on each contributors’s individual laptop knows about two repositories on GitHub:</div>
+<ul class="circle">
+<li id="li-12"><div class="para" id="p-141">Their own fork, which is called <code class="code-inline tex2jax_ignore">origin</code>.</div></li>
+<li id="li-13"><div class="para" id="p-142">The definitive repository, which is called <code class="code-inline tex2jax_ignore">upstream</code>.</div></li>
+</ul>
+<div class="para" id="p-143">Both of these repositories are known and managed as <dfn class="terminology">remotes</dfn> within the repository on the laptop.</div>
+</li>
+</ul>
+<div class="para" id="p-144">To summarize, everyone has a repository on their laptop.  Everyone has the same <code class="code-inline tex2jax_ignore">upstream</code> remote: it is the definitive repository.  Everyone has a different <code class="code-inline tex2jax_ignore">origin</code>, which is their own personal fork (a repository) in their account on GitHub.  Notice that in <a href="friends.html" class="internal" title="Chapter 3: With a Few Friends">Chapter 3</a> the <code class="code-inline tex2jax_ignore">origin</code> remote was the definitive repository, but now <code class="code-inline tex2jax_ignore">origin</code> is a sort of intermediary between the repository on your laptop and <code class="code-inline tex2jax_ignore">upstream</code>, the definitive repository.  (See <a href="github-start.html" class="internal" title="Appendix B: Getting Started with GitHub">Appendix B</a> for details on forking a project on GitHub and setting up your laptop with a copy.)</div>
+<div class="para" id="p-145">Once all of that is set up, you go through the exact same cycle every time you want to contribute changes to the project.  You already know how to work with branches, and their usefullness in a personal project, or with a small group.  <a href="branch-management.html" class="internal" title="Chapter 6: (*) Branch Management">Chapter 6</a> is devoted entirely to how you can work effectively with a branch.</div>
+<div class="para" id="p-146">In a big complicated project, like a calculus textbook, there are lots of different things that may need attention.  Maybe you need to put in the solutions to the problems from Chapter 6, or maybe you need to add a new section on the chain rule to Chapter 4, or maybe you need to edit the introduction to Section 5.3.</div>
+<div class="para" id="p-147">With branches, you know that you could use your repository to productively work on all three tasks, switching between them at will.  You would have three different branches, <code class="code-inline tex2jax_ignore">solutions-chap-6</code>, <code class="code-inline tex2jax_ignore">chain-rule-section</code>, <code class="code-inline tex2jax_ignore">intro-section5-3</code>, and in each branch you would be doing something a bit different.</div>
+<div class="para" id="p-148">Why is this good?  There are many reasons, two of which are: (i) You do not need to mess up the working version of the book, because you are just working on a copy, and (ii) independent changes can be evaluated independently.  Item (ii) suggests the following principle.</div>
+<article class="principle theorem-like" id="principle-creating-accepting-pull-request"><h3 class="heading">
+<span class="type">Principle</span><span class="space"> </span><span class="codenumber">4.1.1</span><span class="period">.</span><span class="space"> </span><span class="title">Pull Requests Separate Creation and Approval.</span>
+</h3>
+<div class="para" id="p-149">The process of <em class="emphasis">suggesting</em> changes to the definitive repository of a project is separate from the process of <em class="emphasis">accepting</em> those changes.</div></article><div class="para" id="p-150">This may seem silly if you are thinking in terms of a single person writing a book.  But if the writing and editing is a group effort, and many people are contributing, it makes perfect sense for all changes to require at least two people: the person who wrote the new material, and the person who agreed to add that material to the definitive version.  Notice that the sections of this chapter are organized exactly according to this principle.</div>
+<div class="para" id="p-151">So, you make a branch when you are about to start working on some aspect of the document (<a href="" class="xref" data-knowl="./knowl/xref/principle-branch-often.html" title="Principle 2.2.3: Always Work on a Branch">Principle 2.2.3</a>).  You may work on that branch for just an hour, or for several days, or off-and-on for months.  You may switch to working on other branches.  If it sounds confusing at first, it will not be confusing once you start doing it, and it is totally worth it. For example, suppose you have finished making the solutions to the problems for Chapter 6.  Good, because now you can propose those changes to be included in the definitive repository, and it is no problem that you have not yet finished the other work you are going, because those tasks are on different branches.  And if the overlords review your work promptly, that is nice, but if it takes them some time to do that, you are not hung up waiting for their feedback before you can go back to to editing your new section on the chain rule.  Juggling several writing tasks has just become a whole lot easier.</div>
+<div class="para" id="p-152">One last bit of terminology:  proposing that the changes in a branch go into the definitive version is called a <dfn class="terminology">pull request</dfn>. As in, “I request that the overlords pull my changes into the definitive repository.”   Once the authorities accept your pull request, the changes from your branch are now incorporated into the definitive repository and part of the official version of the project.</div>
+<div class="para" id="p-153">Now that we know the purpose and workflow of a pull request, and how to setup our laptop, let us describe the procedure of making a pull request.  Notice that we are leveraging what you already know about branches from <a href="solo.html" class="internal" title="Chapter 2: All By Yourself">Chapter 2</a> and what you know about pushing and pulling changes from <a href="friends.html" class="internal" title="Chapter 3: With a Few Friends">Chapter 3</a>.  You will go through the following recipe every time you want to contribute to a project where an overlord will review your contribution.</div>
+<figure class="list table-like" id="creating-pull-request"><figcaption><span class="type">List</span><span class="space"> </span><span class="codenumber">4.1.2<span class="period">.</span></span><span class="space"> </span>Creating a Pull Request</figcaption><div class="named-list-content"><ol class="decimal">
+<li id="li-14">
+<div class="para" id="p-154"><code class="code-inline tex2jax_ignore">git checkout master</code></div>
+<div class="para" id="p-155"><code class="code-inline tex2jax_ignore">git pull upstream master</code></div>
+<div class="para" id="p-156">Remember that <code class="code-inline tex2jax_ignore">upstream</code> is the name your laptop has for the definitive repository.  This checkout and pull will update your local <code class="code-inline tex2jax_ignore">master</code> branch with all of the latest changes that constitute the official version of the project.</div>
+</li>
+<li id="li-15">
+<div class="para" id="p-157"><code class="code-inline tex2jax_ignore">git branch &lt;branch_name&gt;</code></div>
+<div class="para" id="p-158">Initate a new branch, named <code class="code-inline tex2jax_ignore">branch_name</code>.  Previously your branch names were disposable, known only to you.  They will now becone part of the public workflow for you and the overlords, so concoct something short but descriptive.  (You can change this name <em class="emphasis">before</em> making it public, <a href="branch-management.html" class="internal" title="Chapter 6: (*) Branch Management">Chapter 6</a>.)</div>
+</li>
+<li id="li-16">
+<div class="para" id="p-159"><code class="code-inline tex2jax_ignore">git checkout &lt;branch_name&gt;</code></div>
+<div class="para" id="p-160">Switch to your new branch, where you are going to work (<a href="" class="xref" data-knowl="./knowl/xref/principle-branch-often.html" title="Principle 2.2.3: Always Work on a Branch">Principle 2.2.3</a>).</div>
+</li>
+<li id="li-17">
+<div class="para" id="p-161"><code class="code-inline tex2jax_ignore">git add &lt;file1&gt; &lt;file2&gt; &lt;file3&gt;</code></div>
+<div class="para" id="p-162"><code class="code-inline tex2jax_ignore">git commit -m "An informative message"</code></div>
+<div class="para" id="p-163">Edit files, and accumulate new commits, just like before. When your branch is just the way you would like it to look, it is time to go public.  Ready?</div>
+</li>
+<li id="li-18">
+<div class="para" id="p-164"><code class="code-inline tex2jax_ignore">git pull upstream master</code></div>
+<div class="para" id="p-165">While on the <code class="code-inline tex2jax_ignore">&lt;branch_name&gt;</code> branch, you are pulling in any new commits from the master branch of the definitive repository and merging them into your working branch.</div>
+<div class="para" id="p-166">There is the very real possibility of a conflict in this merge.  But you would much, much rather discover this yourself now, in the privacy of your own laptop, instead of an overlord getting all geared up to evaluate your public pull request and being immediately stymied by discovering there is a merge conflict that will simply be handed right back to you to resolve.  When this happens, the overlord is only going to let you know about it, and then head off to evaluate somebody else’s pull request.</div>
+<div class="para" id="p-167">When you do have a conflict in the merge, head out to <a href="" class="xref" data-knowl="./knowl/xref/resolving-merge-conflict.html" title="List 5.0.2: Resolving a Merge Conflict">List 5.0.2</a> in <a href="merge-conflict.html" class="internal" title="Chapter 5: Merge Conflicts">Chapter 5</a> for instructions on resolving it.  Now you have done all you can.  Your work is all packaged up nicely and consistent with the absolute latest changes in the definitive repository, so you are ready to go public.</div>
+</li>
+<li id="li-19">
+<div class="para" id="p-168"><code class="code-inline tex2jax_ignore">git push origin &lt;branch_name&gt;</code></div>
+<div class="para" id="p-169"></div>
+<div class="para" id="p-170">Remember that <code class="code-inline tex2jax_ignore">origin</code> is the name your laptop has for your fork of the project in your GitHub account. Now your fork has a new branch, which you would like to see also incorporated into the definitive repository.</div>
+</li>
+<li id="li-20">
+<div class="para" id="p-171">Go to your fork on GitHub.</div>
+<div class="para" id="p-172">Use your browser to visit your GitHub account, and locate your fork of the project.  GitHub knows that you just put a new branch on that fork, so you should see a prominent green button on the right which says <code class="code-inline tex2jax_ignore">Compare &amp; pull request</code>.</div>
+<div class="para" id="p-173">Click that button and you will see a page with a text box where you can describe the changes you have made.  It is considered polite to describe where those changes can be seen (in the final product, not in the source files) so that the reviewer can take a look at the effect of your changes.  For example, say something like “New exercises for Chapter 6, see page 88.”</div>
+<div class="para" id="p-174">Click the green <code class="code-inline tex2jax_ignore">create pull request</code> button and you are done.  Easy, since GitHub knows who the overlords are and has already been in touch with them about your changes.</div>
+</li>
+<li id="li-21">
+<div class="para" id="p-175"><code class="code-inline tex2jax_ignore">git checkout master</code></div>
+<div class="para" id="p-176"><code class="code-inline tex2jax_ignore">git pull upstream master</code></div>
+<div class="para" id="p-177">You are ready to start on something new while you wait on the overlords, so these two commands will reset the repository on your laptop to be ready to begin on something new, and update your repository with the latest changes from the definitive repository.</div>
+</li>
+</ol></div></figure><section class="paragraphs" id="paragraphs-1"><h3 class="heading"><span class="title">What might happen next?</span></h3> <div class="para" id="p-178">Hopefully someone with control over the definitive repository will accept your pull request.  But maybe they want you to make some changes; perhaps they found a typo or other error.  No problem: just checkout your branch again on your laptop, edit to make the corrections, save those changes as a new commit on the branch, and push your branch to your fork (<code class="code-inline tex2jax_ignore">origin</code>).  This is the same recipe as in <a href="" class="xref" data-knowl="./knowl/xref/creating-pull-request.html" title="List 4.1.2: Creating a Pull Request">List 4.1.2</a>, except that you skip over the command that actually creates <code class="code-inline tex2jax_ignore">branch_name</code>, since that branch already exists.</div> <div class="para" id="p-179">Your pull request will be automatically updated and the overlords notified.  Notice that we are not changing any commits, just adding to, and extending the branch.  And anybody can look and see the record of your original proposal and your response to the overlord’s request.  There is a complete record of exactly what decisions were taken and <code class="code-inline tex2jax_ignore">git</code> and GitHub make the mechanics of the collaboration between contributor and overlord very simple.</div> <div class="para" id="p-180">It may happen that you (the person who created the pull request) are also a person who has control over the definitive repository, i.e. an overlord.  In that case you can actually go to the definitive version on GitHub and accept your own pull request.  However, many projects adopt the policy that people are not supposed to accept their own pull request, so would frown on this.  This sort of policy is a best practice, but is not enforced by <code class="code-inline tex2jax_ignore">git</code> or <code class="code-inline tex2jax_ignore">GitHub</code>, it is a social construct of the organization of your project.</div></section><div class="para" id="p-181">Even if you never aspire to be an overlord, you will find reading the next section is helpful, since it is always a good idea to see what it is like when the shoe is on the other foot.  It also explains what you should do as a contributor when the branch in your pull request has a conflict with the <code class="code-inline tex2jax_ignore">master</code> branch due to some changes that were introduced to <code class="code-inline tex2jax_ignore">master</code> between the time you pushed your branch and an overlord got interested in an evaluation.</div></section></div>
+<div class="ptx-content-footer">
+<a class="previous-button button" href="control.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-7.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="338 3000 8772 6866"><g style="stroke-width:.025in; stroke:black; fill:none"><polyline points="472,3590 472,9732 " style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png"></a>
+</div>
+</body>
+</html>

@@ -1,0 +1,1136 @@
+@import url(http://fonts.googleapis.com/css?family=PT+Serif:400,700);
+/**!
+ * * The default styles for Mathbook-based textbooks.
+ * *
+ * * @author Michael DuBois (michael@michael-dubois.com)
+ * */
+/*
+ *  * Specify counters in reverse order (most-specific to least-specific). 
+ *   * The first counter will be incremented.
+ *    */
+/* line 116, ../../../../../var/lib/gems/1.9.1/gems/compass-0.12.2/frameworks/compass/stylesheets/compass/reset/_utilities.scss */
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section, summary {
+  display: block;
+}
+
+/* line 30, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+html, body, html body {
+  margin: 0;
+  padding: 0;
+}
+
+/* line 35, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+body, html body {
+  /* Override this in <style> tag if necessary */
+  counter-reset: chapter;
+}
+
+/* line 5, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+body {
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* line 20, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "PT Serif", "Times New Roman", Times, serif;
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
+}
+/* line 27, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h1 small,
+h1 .small, h2 small,
+h2 .small, h3 small,
+h3 .small, h4 small,
+h4 .small, h5 small,
+h5 .small, h6 small,
+h6 .small,
+.h1 small,
+.h1 .small, .h2 small,
+.h2 .small, .h3 small,
+.h3 .small, .h4 small,
+.h4 .small, .h5 small,
+.h5 .small, .h6 small,
+.h6 .small {
+  font-weight: normal;
+  line-height: 1;
+}
+
+/* line 35, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h1, .h1,
+h2, .h2,
+h3, .h3 {
+  margin-top: 22px;
+  margin-bottom: 11px;
+}
+/* line 40, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h1 small,
+h1 .small, .h1 small,
+.h1 .small,
+h2 small,
+h2 .small, .h2 small,
+.h2 .small,
+h3 small,
+h3 .small, .h3 small,
+.h3 .small {
+  font-size: 65%;
+}
+
+/* line 46, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  margin-top: 11px;
+  margin-bottom: 11px;
+}
+/* line 51, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h4 small,
+h4 .small, .h4 small,
+.h4 .small,
+h5 small,
+h5 .small, .h5 small,
+.h5 .small,
+h6 small,
+h6 .small, .h6 small,
+.h6 .small {
+  font-size: 75%;
+}
+
+/* line 56, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h1, .h1 {
+  font-size: 32px;
+}
+
+/* line 57, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h2, .h2 {
+  font-size: 29px;
+}
+
+/* line 58, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h3, .h3 {
+  font-size: 24px;
+}
+
+/* line 59, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h4, .h4 {
+  font-size: 21px;
+}
+
+/* line 60, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h5, .h5 {
+  font-size: 19px;
+}
+
+/* line 61, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+h6, .h6 {
+  font-size: 16px;
+}
+
+/* line 66, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+p {
+  margin: 0 0 1.42857em/2em;
+}
+
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.lead {
+  margin-bottom: 22px;
+  font-size: 18px;
+  font-weight: 200;
+  line-height: 1.4;
+}
+@media (min-width: 768px) {
+  /* line 70, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+  .lead {
+    font-size: 24px;
+  }
+}
+
+/* line 89, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+a, a:link, a:visited {
+  color: #992e1e;
+  text-decoration: none;
+  font-family: inherit;
+}
+/* line 96, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+a:hover, a:focus {
+  color: #591b11;
+  text-decoration: underline;
+}
+/* line 101, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+a:focus {
+  outline: thin dotted #333;
+  outline: 5px auto -webkit-focus-ring-color;
+  outline-offset: -2px;
+}
+
+/* line 123, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+pre,
+code,
+kbd,
+samp,
+.code,
+pre *,
+code *,
+kbd *,
+samp *,
+.code * {
+  font-family: "Source Code Pro", Consolas, Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+}
+
+/* line 129, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.CodeMirror * {
+  font-family: "Source Code Pro", Consolas, Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+}
+
+/* line 135, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+pre, .CodeMirror, .sagecell .CodeMirror {
+  padding: 10.5px;
+  line-height: 1;
+  background: whitesmoke;
+  color: #333333;
+  border: 1px solid #cccccc;
+  word-break: break-all;
+  word-wrap: break-word;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+/* line 146, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+pre code, .CodeMirror code, .sagecell .CodeMirror code {
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* line 156, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.CodeMirror, .sagecell .CodeMirror {
+  padding: 0;
+}
+
+/* line 164, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+p code, .code {
+  margin: 0 1px;
+  padding: 1px 5px;
+  font-size: 90%;
+  white-space: nowrap;
+  background: #eeeeee;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  border-radius: 3px;
+  border: 1px solid #999999;
+}
+
+/* line 179, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: 11px;
+}
+/* line 183, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+ul ul,
+ul ol,
+ol ul,
+ol ol {
+  margin-bottom: 0;
+}
+
+/* line 192, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.list-unstyled, .list-inline {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* line 201, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.list-inline > li {
+  display: inline-block;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+/* line 206, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.list-inline > li:first-child {
+  padding-left: 0;
+}
+
+/* line 213, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+dl {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+/* line 218, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+dt,
+dd {
+  line-height: 1.42857;
+}
+
+/* line 221, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+dt {
+  font-weight: bold;
+}
+
+/* line 224, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+dd {
+  margin-left: 0;
+}
+
+/* line 5, ../../../mathbook/fcla-styles/scss/src/_theorem-env.scss */
+.theorem > section {
+  margin-left: 1em;
+}
+
+/* line 46, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+header address {
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  font-style: inherit;
+}
+
+/* line 81, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+body, html body {
+  background: #ccc;
+}
+
+/* line 8, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+*[knowl], *[knowl]:hover, *[knowl].active {
+  color: #a22715;
+  background: transparent;
+  border-bottom: 2px dotted #a22715;
+  font-weight: 500;
+  padding: 0px 3px;
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  display: -moz-inline-stack;
+  display: inline-block;
+  vertical-align: baseline;
+  *vertical-align: auto;
+  zoom: 1;
+  *display: inline;
+  -moz-border-radius-topleft: 3px;
+  -webkit-border-top-left-radius: 3px;
+  border-top-left-radius: 3px;
+  -moz-border-radius-topright: 3px;
+  -webkit-border-top-right-radius: 3px;
+  border-top-right-radius: 3px;
+}
+/* line 30, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+*[knowl]:hover, *[knowl].active {
+  color: #8a1200;
+  background: #ffedeb;
+  text-decoration: none;
+  border-bottom: 2px solid #ff998a;
+}
+/* line 37, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+*[knowl].active {
+  background: #ffdcd6;
+}
+
+/* first and third depth */
+/* line 45, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output, .knowl-output .knowl-output .knowl-output {
+  border: 10px solid #ffdcd6;
+  background: #fffbfa;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  border-radius: 5px;
+  margin-bottom: 22px;
+}
+/* line 52, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-footer, .knowl-output .knowl-output .knowl-output .knowl-footer {
+  font-size: x-small;
+  color: #a31500;
+  background: #ffdcd6;
+  bottom: -10px;
+  padding: 1px 0px 1px 10px;
+}
+/* line 61, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-output, .knowl-output .knowl-output .knowl-output .knowl-output {
+  /* All knowls within knowls should have this  */
+}
+/* line 62, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-output, .knowl-output .knowl-output .knowl-output .knowl-output {
+  border-color: #ffdcd6;
+  background: white;
+}
+/* line 68, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-output, .knowl-output .knowl-output > .knowl-output, .knowl-output .knowl-output .knowl-output .knowl-output, .knowl-output .knowl-output .knowl-output .knowl-output > .knowl-output {
+  border-width: 5px;
+  border-bottom-width: 10px;
+}
+/* line 73, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-output .knowl-footer, .knowl-output .knowl-output .knowl-output .knowl-output .knowl-footer {
+  color: #a31500;
+  background: #ffdcd6;
+}
+/* line 80, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-content, .knowl-output .knowl-output .knowl-output .knowl-content {
+  padding: 10px;
+}
+/* line 83, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-content .exercise, .knowl-output .knowl-output .knowl-output .knowl-content .exercise {
+  margin-left: -10px;
+  margin-right: -10px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+/* line 90, ../../../mathbook/fcla-styles/scss/src/_knowl.scss */
+.knowl-output .knowl-content .exercisegroup, .knowl-output .knowl-output .knowl-output .knowl-content .exercisegroup {
+  margin-left: -10px;
+  margin-right: -10px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+/* line 164, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.knowl-output p code, .knowl-output .code, .knowl-output .knowl-output .knowl-output p code, .knowl-output .knowl-output .knowl-output .code {
+  margin: 0 1px;
+  padding: 1px 5px;
+  font-size: 90%;
+  white-space: nowrap;
+  background: white;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  border-radius: 3px;
+  border: 1px solid #ffdcd6;
+}
+/* line 123, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.knowl-output pre,
+.knowl-output code,
+.knowl-output kbd,
+.knowl-output samp,
+.knowl-output .code,
+.knowl-output pre *,
+.knowl-output code *,
+.knowl-output kbd *,
+.knowl-output samp *,
+.knowl-output .code *, .knowl-output .knowl-output .knowl-output pre,
+.knowl-output .knowl-output .knowl-output code,
+.knowl-output .knowl-output .knowl-output kbd,
+.knowl-output .knowl-output .knowl-output samp,
+.knowl-output .knowl-output .knowl-output .code,
+.knowl-output .knowl-output .knowl-output pre *,
+.knowl-output .knowl-output .knowl-output code *,
+.knowl-output .knowl-output .knowl-output kbd *,
+.knowl-output .knowl-output .knowl-output samp *,
+.knowl-output .knowl-output .knowl-output .code * {
+  font-family: "Source Code Pro", Consolas, Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+}
+/* line 129, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.knowl-output .CodeMirror *, .knowl-output .knowl-output .knowl-output .CodeMirror * {
+  font-family: "Source Code Pro", Consolas, Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+}
+/* line 135, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.knowl-output pre, .knowl-output .CodeMirror, .knowl-output .sagecell .CodeMirror, .knowl-output .knowl-output .knowl-output pre, .knowl-output .knowl-output .knowl-output .CodeMirror, .knowl-output .knowl-output .knowl-output .sagecell .CodeMirror {
+  padding: 10.5px;
+  line-height: 1;
+  background: white;
+  color: #333333;
+  border: 1px solid #ffdcd6;
+  word-break: break-all;
+  word-wrap: break-word;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+/* line 146, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.knowl-output pre code, .knowl-output .CodeMirror code, .knowl-output .sagecell .CodeMirror code, .knowl-output .knowl-output .knowl-output pre code, .knowl-output .knowl-output .knowl-output .CodeMirror code, .knowl-output .knowl-output .knowl-output .sagecell .CodeMirror code {
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  background-color: transparent;
+  border-radius: 0;
+}
+/* line 156, ../../../mathbook/fcla-styles/scss/src/_typography.scss */
+.knowl-output .CodeMirror, .knowl-output .sagecell .CodeMirror, .knowl-output .knowl-output .knowl-output .CodeMirror, .knowl-output .knowl-output .knowl-output .sagecell .CodeMirror {
+  padding: 0;
+}
+/* line 35, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output div.exercise, .knowl-output .knowl-output .knowl-output div.exercise {
+  border-bottom: 7px solid #ffdcd6;
+  padding: 1em 0;
+}
+/* line 39, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output div.exercise h5, .knowl-output .knowl-output .knowl-output div.exercise h5 {
+  margin-top: 0;
+}
+/* line 43, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output div.exercise:last-child, .knowl-output .knowl-output .knowl-output div.exercise:last-child {
+  border-bottom: none;
+}
+/* line 9, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup, .knowl-output .knowl-output .knowl-output .exercisegroup {
+  border: none;
+  border-bottom: 7px solid #ffdcd6;
+}
+/* line 14, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup.last-child, .knowl-output .knowl-output .knowl-output .exercisegroup.last-child {
+  border-bottom: none;
+}
+/* line 18, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup .grouped-exercises, .knowl-output .knowl-output .knowl-output .exercisegroup .grouped-exercises {
+  border-left: 2em solid #ffdcd6;
+  margin: 1em;
+}
+/* line 35, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup .grouped-exercises div.exercise, .knowl-output .knowl-output .knowl-output .exercisegroup .grouped-exercises div.exercise {
+  border-bottom: 2px solid #ffdcd6;
+  padding: 1em 0;
+}
+/* line 39, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup .grouped-exercises div.exercise h5, .knowl-output .knowl-output .knowl-output .exercisegroup .grouped-exercises div.exercise h5 {
+  margin-top: 0;
+}
+/* line 43, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup .grouped-exercises div.exercise:last-child, .knowl-output .knowl-output .knowl-output .exercisegroup .grouped-exercises div.exercise:last-child {
+  border-bottom: none;
+}
+/* line 25, ../../../mathbook/fcla-styles/scss/src/_exercises.scss */
+.knowl-output .exercisegroup .grouped-exercises div.exercise, .knowl-output .knowl-output .knowl-output .exercisegroup .grouped-exercises div.exercise {
+  padding-left: 1.5em;
+}
+
+/* line 98, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.MathJax_Display {
+  /* Allow mobile users to scroll equations 
+ *    * horizontally when they don't fit on the screen 
+ *       */
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+/* 
+ *  * Reposition MathJax loading message so it overlays content instead of navbar
+ *   * to override, we must add body specificity
+ *    */
+/* line 112, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+body #MathJax_Message {
+  left: 8px;
+  bottom: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #992e1e;
+  border-color: #d18a7f;
+  -webkit-border-radius: 0.3em;
+  -moz-border-radius: 0.3em;
+  -ms-border-radius: 0.3em;
+  -o-border-radius: 0.3em;
+  border-radius: 0.3em;
+}
+
+/* line 126, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.page {
+  max-width: 960px;
+}
+
+/* line 2, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead {
+  background: white;
+  min-height: inherit;
+  border: none;
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+/* line 9, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #title-container, #masthead .title-container {
+  overflow: hidden;
+  *zoom: 1;
+}
+/* line 13, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link, #masthead #title {
+  margin-top: 16px;
+}
+/* line 17, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link {
+  position: relative;
+  float: left;
+  font-size: 38.85714px;
+  margin-right: 16px;
+  margin-left: 6.85714px;
+  /* Display placeholder icon for css3 browsers (progressive enhancement) */
+  /* Override addons */
+}
+/* line 29, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link img {
+  width: auto;
+  height: auto;
+  max-height: 64px;
+}
+/* line 36, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link:empty {
+  width: 1em;
+  height: 45.71429px;
+  margin-top: 22.85714px;
+  height: 38.85714px;
+}
+/* line 44, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link:empty:before {
+  content: "\f2d0";
+  /* ionicons book */
+  font-family: "Ionicons";
+  color: #ccc;
+  position: absolute;
+  /* centered vert and horiz*/
+  top: 50%;
+  left: 50%;
+  margin-top: -.5em;
+  margin-left: -.5em;
+}
+/* line 57, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link:empty:hover:before {
+  color: #992e1e;
+}
+/* line 61, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link:empty:active:before {
+  color: #478bb8;
+}
+/* line 67, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #logo-link:link, #masthead #logo-link:hover, #masthead #logo-link:active {
+  background: transparent;
+  border: none;
+}
+/* line 75, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #title {
+  color: #992e1e;
+  font-size: 32px;
+  margin-left: 0;
+  margin-bottom: .15em;
+  min-height: inherit;
+  font-family: "PT Serif", "Times New Roman", Times, serif;
+}
+/* line 86, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #title .subtitle:before {
+  content: ": ";
+}
+/* line 92, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead #byline {
+  color: #777777;
+  font-size: 19.2px;
+  font-weight: normal;
+  margin: 0;
+  margin-bottom: 1em;
+  min-height: inherit;
+  font-family: "PT Serif", "Times New Roman", Times, serif;
+}
+/* line 104, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead .banner {
+  border-bottom: 1px solid #d9d9d9;
+  /* to ensure children's margin-top works */
+  border-top: 1px solid transparent;
+}
+/* line 109, ../../../mathbook/fcla-styles/scss/src/_masthead.scss */
+#masthead .banner .container {
+  padding: 0.01em 16px;
+}
+
+/* line 138, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar {
+  background: #eeeeee;
+  border-bottom: 1px solid #c8c8c8;
+  z-index: 100;
+}
+/* line 147, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar.scrolling-nav-persistent {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  -webkit-box-shadow: rgba(0, 0, 0, 0.5) 0 2px 5px;
+  -moz-box-shadow: rgba(0, 0, 0, 0.5) 0 2px 5px;
+  box-shadow: rgba(0, 0, 0, 0.5) 0 2px 5px;
+}
+/* line 155, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar .navbar-item {
+  position: relative;
+  color: #333333;
+  display: -moz-inline-stack;
+  display: inline-block;
+  vertical-align: middle;
+  *vertical-align: auto;
+  zoom: 1;
+  *display: inline;
+  border-right: 1px solid #c8c8c8;
+}
+/* line 164, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar .navbar-item:last-child {
+  border-right: none;
+}
+/* line 168, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar .navbar-item:first-child {
+  border-right: 1px solid #c8c8c8;
+}
+/* line 172, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar .navbar-item .navbar-item-text {
+  color: inherit;
+  font-size: 1em;
+  margin: 0;
+  line-height: 2.5;
+  /*Padding here so that item width can be set explicitly*/
+  padding: 0 16px;
+}
+/* line 181, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar .navbar-item.active {
+  -webkit-box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3);
+  -moz-box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+/* line 186, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar #toc-navbar-item {
+  width: 256px;
+}
+/* line 189, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar #toc-navbar-item .navbar-item-text:before {
+  opacity: .8;
+}
+@media only screen and (max-width: 768px) {
+  /* line 186, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+  #navbar #toc-navbar-item {
+    width: auto;
+  }
+}
+/* line 3, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc {
+  float: left;
+  width: 256px;
+  margin: 0;
+  font-size: 85%;
+  color: #390;
+  background: #eeeeee;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+/* line 16, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc {
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  border-radius: 0;
+}
+/* line 19, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc ul:first-child a:first-child,
+#navbar #toc h2:first-child a:first-child,
+#navbar #toc h2:first-child {
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  border-radius: 0;
+}
+/* line 25, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc a:link, #navbar #toc a:visited, #navbar #toc a:hover, #navbar #toc a:active {
+  text-decoration: none;
+}
+/* line 30, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc .list li {
+  padding: 5px;
+}
+/* line 33, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc .list a {
+  display: inline;
+  padding: 1px;
+}
+/* line 38, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc h2 {
+  display: block;
+  font-family: sans-serif;
+  font-size: 100%;
+  margin: 0;
+  /*Props shared by headings and heading-links*/
+  /*Prop resets for headings containing links*/
+}
+/* line 45, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc h2:first-child {
+  margin-top: 0;
+}
+/* line 50, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc h2, #navbar #toc h2 a:link, #navbar #toc h2 a:visited {
+  color: white;
+  background: #478bb8;
+  padding: 5px 5px 5px 16px;
+  border-bottom: 2px solid #396f93;
+}
+/* line 58, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc h2.link {
+  padding: 0px;
+  border-bottom: none;
+}
+/* line 64, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc h2 a:hover {
+  color: white;
+  background: #992e1e;
+  border-color: #6e2116;
+}
+/* line 72, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc ul {
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+}
+/* line 77, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc ul li {
+  display: block;
+  margin: 0px;
+  padding: 0px;
+}
+/* line 82, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc ul li a {
+  background: transparent;
+  padding: .4em;
+  padding-left: 32px;
+  border-bottom: 1px solid #cfcfcf;
+}
+/* line 88, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc ul li a:hover {
+  border-color: #661f14;
+}
+/* line 93, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc ul li:last-child a {
+  border-bottom: none;
+}
+/* line 100, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc a {
+  display: block;
+  color: #992e1e;
+  background: transparent;
+}
+/* line 105, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc a:hover {
+  color: white;
+  background: #992e1e;
+}
+/* line 110, ../../../mathbook/fcla-styles/scss/src/_nav.scss */
+#navbar #toc a.active, #navbar #toc a:active {
+  position: relative;
+  color: white;
+  background: #992e1e;
+}
+/* line 202, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+#navbar #toc {
+  position: absolute;
+  margin-top: 1px;
+  top: 100%;
+  left: 0;
+}
+@media only screen and (max-width: 768px) {
+  /* line 199, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+  #navbar #toc {
+    display: none;
+  }
+}
+
+/**
+ *  * highlighting menu entries (if their respective blueprint overwirtes 
+ *   * the body_class variable!)
+ *    */
+/* line 221, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+body.mwf #sidebar a.mwf {
+  background: #BFB;
+}
+
+/* line 222, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+body.cmf #sidebar a.cmf {
+  background: #BFB;
+}
+
+/* line 223, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+body.local_fields #sidebar a.local_fields {
+  background: #BFB;
+}
+
+/* line 225, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main {
+  min-height: 100%;
+  display: block;
+  width: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: white;
+  border: 1px solid #ccc;
+  /* transparent instead of none to fix heading margin-top box-model issue */
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  -webkit-box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
+  -moz-box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
+}
+/* line 242, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.has-toc .main {
+  margin: 0 auto;
+  margin-left: 256px;
+}
+@media only screen and (max-width: 768px) {
+  /* line 242, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+  .has-toc .main {
+    margin-left: 0;
+  }
+}
+
+/* line 256, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.abstract h1:after, .abstract h5:after {
+  content: ". ";
+}
+
+/* line 262, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section {
+  /* Sections outside of chapters */
+  /* Hide type on section headings */
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section > .heading, section > h1, section > h2, section > h3, section > h4, section > h5, section > h6 {
+  margin-left: 0;
+  margin-right: 0;
+}
+/* line 266, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section > .heading .type:after, section > h1 .type:after, section > h2 .type:after, section > h3 .type:after, section > h4 .type:after, section > h5 .type:after, section > h6 .type:after {
+  content: " ";
+}
+/* line 272, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section > .heading .codenumber:after, section > h1 .codenumber:after, section > h2 .codenumber:after, section > h3 .codenumber:after, section > h4 .codenumber:after, section > h5 .codenumber:after, section > h6 .codenumber:after {
+  content: ": ";
+}
+/* line 281, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter {
+  /* Sections inside of chapters */
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter > .heading, section.chapter > h1, section.chapter > h2, section.chapter > h3, section.chapter > h4, section.chapter > h5, section.chapter > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 29px;
+  /* Chapter title goes on it's own line (as in LaTeX) */
+}
+/* line 286, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter > .heading .title, section.chapter > h1 .title, section.chapter > h2 .title, section.chapter > h3 .title, section.chapter > h4 .title, section.chapter > h5 .title, section.chapter > h6 .title {
+  display: block;
+  margin-top: 1em;
+  margin-bottom: 1.25em;
+}
+/* line 292, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter > .heading .codenumber, section.chapter > .heading .type, section.chapter > h1 .codenumber, section.chapter > h1 .type, section.chapter > h2 .codenumber, section.chapter > h2 .type, section.chapter > h3 .codenumber, section.chapter > h3 .type, section.chapter > h4 .codenumber, section.chapter > h4 .type, section.chapter > h5 .codenumber, section.chapter > h5 .type, section.chapter > h6 .codenumber, section.chapter > h6 .type {
+  font-size: .8em;
+}
+/* line 296, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter > .heading .codenumber:after, section.chapter > h1 .codenumber:after, section.chapter > h2 .codenumber:after, section.chapter > h3 .codenumber:after, section.chapter > h4 .codenumber:after, section.chapter > h5 .codenumber:after, section.chapter > h6 .codenumber:after {
+  content: "";
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter .section > .heading, section.chapter .section > h1, section.chapter .section > h2, section.chapter .section > h3, section.chapter .section > h4, section.chapter .section > h5, section.chapter .section > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 24px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter .section .subsection > .heading, section.chapter .section .subsection > h1, section.chapter .section .subsection > h2, section.chapter .section .subsection > h3, section.chapter .section .subsection > h4, section.chapter .section .subsection > h5, section.chapter .section .subsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 21px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter .section .subsection .subsubsection > .heading, section.chapter .section .subsection .subsubsection > h1, section.chapter .section .subsection .subsubsection > h2, section.chapter .section .subsection .subsubsection > h3, section.chapter .section .subsection .subsubsection > h4, section.chapter .section .subsection .subsubsection > h5, section.chapter .section .subsection .subsubsection > h6, section.chapter .section .subsection .subsection > .heading, section.chapter .section .subsection .subsection > h1, section.chapter .section .subsection .subsection > h2, section.chapter .section .subsection .subsection > h3, section.chapter .section .subsection .subsection > h4, section.chapter .section .subsection .subsection > h5, section.chapter .section .subsection .subsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 19px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.section > .heading, section.section > h1, section.section > h2, section.section > h3, section.section > h4, section.section > h5, section.section > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 29px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.section .subsection > .heading, section.section .subsection > h1, section.section .subsection > h2, section.section .subsection > h3, section.section .subsection > h4, section.section .subsection > h5, section.section .subsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 24px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.section .subsection .subsubsection > .heading, section.section .subsection .subsubsection > h1, section.section .subsection .subsubsection > h2, section.section .subsection .subsubsection > h3, section.section .subsection .subsubsection > h4, section.section .subsection .subsubsection > h5, section.section .subsection .subsubsection > h6, section.section .subsection .subsection > .heading, section.section .subsection .subsection > h1, section.section .subsection .subsection > h2, section.section .subsection .subsection > h3, section.section .subsection .subsection > h4, section.section .subsection .subsection > h5, section.section .subsection .subsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 21px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.section > .heading, section.section > h1, section.section > h2, section.section > h3, section.section > h4, section.section > h5, section.section > h6, section.subsection > .heading, section.subsection > h1, section.subsection > h2, section.subsection > h3, section.subsection > h4, section.subsection > h5, section.subsection > h6, section.subsubsection > .heading, section.subsubsection > h1, section.subsubsection > h2, section.subsubsection > h3, section.subsubsection > h4, section.subsubsection > h5, section.subsubsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+}
+/* line 344, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.section > .heading .type, section.section > h1 .type, section.section > h2 .type, section.section > h3 .type, section.section > h4 .type, section.section > h5 .type, section.section > h6 .type, section.subsection > .heading .type, section.subsection > h1 .type, section.subsection > h2 .type, section.subsection > h3 .type, section.subsection > h4 .type, section.subsection > h5 .type, section.subsection > h6 .type, section.subsubsection > .heading .type, section.subsubsection > h1 .type, section.subsubsection > h2 .type, section.subsubsection > h3 .type, section.subsubsection > h4 .type, section.subsubsection > h5 .type, section.subsubsection > h6 .type {
+  display: none;
+}
+/* line 348, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.section > .heading .codenumber:after, section.section > h1 .codenumber:after, section.section > h2 .codenumber:after, section.section > h3 .codenumber:after, section.section > h4 .codenumber:after, section.section > h5 .codenumber:after, section.section > h6 .codenumber:after, section.subsection > .heading .codenumber:after, section.subsection > h1 .codenumber:after, section.subsection > h2 .codenumber:after, section.subsection > h3 .codenumber:after, section.subsection > h4 .codenumber:after, section.subsection > h5 .codenumber:after, section.subsection > h6 .codenumber:after, section.subsubsection > .heading .codenumber:after, section.subsubsection > h1 .codenumber:after, section.subsubsection > h2 .codenumber:after, section.subsubsection > h3 .codenumber:after, section.subsubsection > h4 .codenumber:after, section.subsubsection > h5 .codenumber:after, section.subsubsection > h6 .codenumber:after {
+  content: " ";
+}
+/* line 355, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+section.chapter .section, section.subsection, section.subsubsection {
+  margin: 2.85714em 0;
+}
+
+/* line 360, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.definition-like, .theorem-like, .proof {
+  margin: 1.42857em 0;
+}
+/* line 362, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.definition-like > h1, .theorem-like > h1, .proof > h1, .definition-like > .heading, .theorem-like > .heading, .proof > .heading, .definition-like > h2, .theorem-like > h2, .proof > h2, .definition-like > h3, .theorem-like > h3, .proof > h3, .definition-like > h4, .theorem-like > h4, .proof > h4, .definition-like > h5, .theorem-like > h5, .proof > h5, .definition-like > h6, .theorem-like > h6, .proof > h6 {
+  display: inline;
+  font-weight: bold;
+  font-size: 19px;
+  font-size: 1.05em;
+  /* TODO Do we still need this? */
+}
+/* line 369, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.definition-like > h1 .type:after, .theorem-like > h1 .type:after, .proof > h1 .type:after, .definition-like > .heading .type:after, .theorem-like > .heading .type:after, .proof > .heading .type:after, .definition-like > h2 .type:after, .theorem-like > h2 .type:after, .proof > h2 .type:after, .definition-like > h3 .type:after, .theorem-like > h3 .type:after, .proof > h3 .type:after, .definition-like > h4 .type:after, .theorem-like > h4 .type:after, .proof > h4 .type:after, .definition-like > h5 .type:after, .theorem-like > h5 .type:after, .proof > h5 .type:after, .definition-like > h6 .type:after, .theorem-like > h6 .type:after, .proof > h6 .type:after {
+  content: " ";
+}
+/* line 374, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.definition-like > h1 .acro:after, .theorem-like > h1 .acro:after, .proof > h1 .acro:after, .definition-like > .heading .acro:after, .theorem-like > .heading .acro:after, .proof > .heading .acro:after, .definition-like > h2 .acro:after, .theorem-like > h2 .acro:after, .proof > h2 .acro:after, .definition-like > h3 .acro:after, .theorem-like > h3 .acro:after, .proof > h3 .acro:after, .definition-like > h4 .acro:after, .theorem-like > h4 .acro:after, .proof > h4 .acro:after, .definition-like > h5 .acro:after, .theorem-like > h5 .acro:after, .proof > h5 .acro:after, .definition-like > h6 .acro:after, .theorem-like > h6 .acro:after, .proof > h6 .acro:after {
+  content: ": ";
+}
+/* line 378, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.definition-like > h1:after, .theorem-like > h1:after, .proof > h1:after, .definition-like > .heading:after, .theorem-like > .heading:after, .proof > .heading:after, .definition-like > h2:after, .theorem-like > h2:after, .proof > h2:after, .definition-like > h3:after, .theorem-like > h3:after, .proof > h3:after, .definition-like > h4:after, .theorem-like > h4:after, .proof > h4:after, .definition-like > h5:after, .theorem-like > h5:after, .proof > h5:after, .definition-like > h6:after, .theorem-like > h6:after, .proof > h6:after {
+  content: ". ";
+}
+/* line 383, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.definition-like > h1 + p, .theorem-like > h1 + p, .proof > h1 + p, .definition-like > .heading + p, .theorem-like > .heading + p, .proof > .heading + p, .definition-like > h2 + p, .theorem-like > h2 + p, .proof > h2 + p, .definition-like > h3 + p, .theorem-like > h3 + p, .proof > h3 + p, .definition-like > h4 + p, .theorem-like > h4 + p, .proof > h4 + p, .definition-like > h5 + p, .theorem-like > h5 + p, .proof > h5 + p, .definition-like > h6 + p, .theorem-like > h6 + p, .proof > h6 + p {
+  display: inline;
+}
+
+/* line 392, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.theorem-like {
+  /* TODO remove ol and ul when possible */
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.theorem-like > .heading, .theorem-like > h1, .theorem-like > h2, .theorem-like > h3, .theorem-like > h4, .theorem-like > h5, .theorem-like > h6 {
+  margin-left: 0;
+  margin-right: 0;
+}
+/* line 396, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.theorem-like > .heading .codenumber:after, .theorem-like > h1 .codenumber:after, .theorem-like > h2 .codenumber:after, .theorem-like > h3 .codenumber:after, .theorem-like > h4 .codenumber:after, .theorem-like > h5 .codenumber:after, .theorem-like > h6 .codenumber:after {
+  content: ". ";
+}
+/* line 402, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.theorem-like p, .theorem-like ol, .theorem-like ul {
+  font-style: italic;
+}
+/* line 407, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.theorem-like .statement p:first-child {
+  display: inline;
+}
+/* line 411, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.theorem-like .statement:last-child, .theorem-like .statement:last-of-type {
+  margin-bottom: 0;
+}
+
+/* line 420, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.proof h1, .proof h5 {
+  font-weight: normal;
+  font-style: italic;
+}
+/* line 424, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.proof h1 .type:after, .proof h5 .type:after {
+  content: ". ";
+}
+/* line 429, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.proof:after {
+  content: "\220E";
+  display: block;
+  text-align: right;
+}
+
+/* line 436, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.subsection {
+  /* (mxdubois: Not sure we need this) to make more space above 
+ *    * the next subsection, when a subsection
+ *       * ends with a theorem
+ *          */
+}
+/* line 441, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.subsection .theorem-like:last-child {
+  margin-bottom: 30px;
+}
+
+/* line 444, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.annotatedacronyms {
+  margin: 15px 0 0 0;
+}
+
+/* line 446, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.diagram {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+/* line 448, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.context {
+  text-align: right;
+}
+
+/* line 450, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.attribution {
+  text-align: right;
+}
+
+/* line 454, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.terminology {
+  font-style: italic;
+  font-weight: bold;
+}
+
+/* line 461, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article, .main > .section, .main > #content {
+  margin: 3em;
+  max-width: 100%;
+  /* override, we'll handle this elsewhere */
+}
+/* line 54, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article > .heading > .title, .main > .section > .heading > .title, .main > #content > .heading > .title {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 29px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article > .heading, .main > .article > h1, .main > .article > h2, .main > .article > h3, .main > .article > h4, .main > .article > h5, .main > .article > h6, .main > .section > .heading, .main > .section > h1, .main > .section > h2, .main > .section > h3, .main > .section > h4, .main > .section > h5, .main > .section > h6, .main > #content > .heading, .main > #content > h1, .main > #content > h2, .main > #content > h3, .main > #content > h4, .main > #content > h5, .main > #content > h6 {
+  margin-left: 0;
+  margin-right: 0;
+}
+/* line 54, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article .section > .heading > .title, .main > .article .subsection > .heading > .title, .main > .section .section > .heading > .title, .main > .section .subsection > .heading > .title, .main > #content .section > .heading > .title, .main > #content .subsection > .heading > .title {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 21px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article .section > .heading, .main > .article .section > h1, .main > .article .section > h2, .main > .article .section > h3, .main > .article .section > h4, .main > .article .section > h5, .main > .article .section > h6, .main > .article .subsection > .heading, .main > .article .subsection > h1, .main > .article .subsection > h2, .main > .article .subsection > h3, .main > .article .subsection > h4, .main > .article .subsection > h5, .main > .article .subsection > h6, .main > .section .section > .heading, .main > .section .section > h1, .main > .section .section > h2, .main > .section .section > h3, .main > .section .section > h4, .main > .section .section > h5, .main > .section .section > h6, .main > .section .subsection > .heading, .main > .section .subsection > h1, .main > .section .subsection > h2, .main > .section .subsection > h3, .main > .section .subsection > h4, .main > .section .subsection > h5, .main > .section .subsection > h6, .main > #content .section > .heading, .main > #content .section > h1, .main > #content .section > h2, .main > #content .section > h3, .main > #content .section > h4, .main > #content .section > h5, .main > #content .section > h6, .main > #content .subsection > .heading, .main > #content .subsection > h1, .main > #content .subsection > h2, .main > #content .subsection > h3, .main > #content .subsection > h4, .main > #content .subsection > h5, .main > #content .subsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+}
+/* line 54, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article .section .subsection > .heading > .title, .main > .article .subsection .subsection > .heading > .title, .main > .section .section .subsection > .heading > .title, .main > .section .subsection .subsection > .heading > .title, .main > #content .section .subsection > .heading > .title, .main > #content .subsection .subsection > .heading > .title {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 19px;
+}
+/* line 70, ../../../mathbook/fcla-styles/scss/src/_mathbook.scss */
+.main > .article .section .subsection > .heading, .main > .article .section .subsection > h1, .main > .article .section .subsection > h2, .main > .article .section .subsection > h3, .main > .article .section .subsection > h4, .main > .article .section .subsection > h5, .main > .article .section .subsection > h6, .main > .article .subsection .subsection > .heading, .main > .article .subsection .subsection > h1, .main > .article .subsection .subsection > h2, .main > .article .subsection .subsection > h3, .main > .article .subsection .subsection > h4, .main > .article .subsection .subsection > h5, .main > .article .subsection .subsection > h6, .main > .section .section .subsection > .heading, .main > .section .section .subsection > h1, .main > .section .section .subsection > h2, .main > .section .section .subsection > h3, .main > .section .section .subsection > h4, .main > .section .section .subsection > h5, .main > .section .section .subsection > h6, .main > .section .subsection .subsection > .heading, .main > .section .subsection .subsection > h1, .main > .section .subsection .subsection > h2, .main > .section .subsection .subsection > h3, .main > .section .subsection .subsection > h4, .main > .section .subsection .subsection > h5, .main > .section .subsection .subsection > h6, .main > #content .section .subsection > .heading, .main > #content .section .subsection > h1, .main > #content .section .subsection > h2, .main > #content .section .subsection > h3, .main > #content .section .subsection > h4, .main > #content .section .subsection > h5, .main > #content .section .subsection > h6, .main > #content .subsection .subsection > .heading, .main > #content .subsection .subsection > h1, .main > #content .subsection .subsection > h2, .main > #content .subsection .subsection > h3, .main > #content .subsection .subsection > h4, .main > #content .subsection .subsection > h5, .main > #content .subsection .subsection > h6 {
+  margin-left: 0;
+  margin-right: 0;
+}
+
