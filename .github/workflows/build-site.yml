@@ -23,8 +23,8 @@ on:
     pull_request:
     workflow_dispatch:
     # Nightly, to pick up new commits to the repositories above
-    schedule:
-        - cron: "0 9 * * *"
+    # schedule:
+    #     - cron: "0 9 * * *"
 
 permissions:
     contents: read
