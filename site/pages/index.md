@@ -34,13 +34,15 @@ Documents written in PreTeXt can be automatically converted to accessible HTML, 
 
 
 
-### Gallery and Catalog
+### Gallery, Catalog, Course Materials
 
 PreTeXt has been used to create a large number of Open Educational Resources.
 
 The [Gallery](gallery.html) is a small collection of mature PreTeXt projects that demonstrate the range of features and the diversity of subjects.
 
 The [Catalog](gallery.html#catalog) is a comprehensive list of PreTeXt projects. You can get a sense of the possibilities, and where authors have public source, you can look to see how certain constructions are authored.
+
+[Course Materials](materials.html) lists course notes, lab manuals and other materials written for particular courses, grouped by subject and level.
 
 ### Documentation
 
