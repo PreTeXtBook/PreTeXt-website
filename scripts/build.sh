@@ -289,6 +289,37 @@ if [ "${MODE}" = "public" ] ; then
 	fi
 fi
 
+# The clones below are shared: the same copies are read for study
+# between builds.  A build must use exactly what is on GitHub, so each
+# clone is switched to its branch, and then the build stops if the clone
+# has uncommitted changes to tracked files, has commits that are not on
+# GitHub, or cannot be fast-forwarded.
+#   $1: directory of the clone
+#   $2: branch to build from
+function update_clone {
+	cd ${1}
+	if [ -n "$(git status --porcelain --untracked-files=no)" ] ; then
+		echo "ERROR: the clone ${1} has uncommitted changes to tracked files." >&2
+		exit 1
+	fi
+	if ! git checkout ${2} ; then
+		echo "ERROR: could not switch the clone ${1} to branch ${2}." >&2
+		exit 1
+	fi
+	if ! git fetch origin ${2} ; then
+		echo "ERROR: could not reach origin to update the clone ${1}." >&2
+		exit 1
+	fi
+	if [ -n "$(git rev-list origin/${2}..HEAD)" ] ; then
+		echo "ERROR: the clone ${1} has commits that are not on origin/${2}." >&2
+		exit 1
+	fi
+	if ! git merge --ff-only origin/${2} ; then
+		echo "ERROR: could not fast-forward the clone ${1} to origin/${2}." >&2
+		exit 1
+	fi
+}
+
 # 1.  PreTextBook/pretext
 
 # PreTeXt, master branch of *public* repository
@@ -298,9 +329,7 @@ if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: PreTeXt repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-	cd ${PTX}
-	git checkout master
-	git pull
+	update_clone ${PTX} master
 fi
 
 # PreTeXt Projects repository
@@ -309,9 +338,7 @@ if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: PreTeXt Projects repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-	cd ${PP}
-	git checkout master
-	git pull
+	update_clone ${PP} master
 fi
 
 # Git for Authors, master branch of *public* repository
@@ -319,9 +346,7 @@ if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: Git for Authors repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-	cd ${GFA}
-	git checkout master
-	git pull
+	update_clone ${GFA} master
 fi
 
 ##################
