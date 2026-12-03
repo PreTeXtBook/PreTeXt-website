@@ -352,6 +352,14 @@ echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 install -d ${PELICAN}/generated
 xsltproc -o ${PELICAN}/generated/gallery.html --xinclude ${PP}/xsl/gallery-catalog-html.xsl ${PP}/src/projects.xml
 
+# Course Materials page, generated from pretext-projects data in the
+# same way: course notes, lab manuals and other materials written for
+# particular courses, grouped by subject and level.
+echo
+echo "BUILD: creating Course Materials page :BUILD"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+xsltproc -o ${PELICAN}/generated/materials.html --xinclude ${PP}/xsl/materials-html.xsl ${PP}/src/materials.xml
+
 # Build the landing pages from the site directory using Pelican.
 # This should be run from the "site" directory of the "pretext-website" repository.
 # Pelican picks up both "pages" and "generated" directories (see pelican_settings.py).
