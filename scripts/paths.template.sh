@@ -18,6 +18,7 @@
 # 2025-11-12 REPOS, STAGED, LOCALPTX
 # 2025-11-17 SCRATCH
 # 2025-12-24 Made STAGED and SCRATCH automatic
+# 2026-12-03 LOCALWEBSITE
 
 
 # Various repositories are involved in building material
@@ -30,3 +31,4 @@ declare REPOS=${HOME}/path/to/repos
 # non-public, versions of some of the inputs.  Declare
 # their alternate locations here.
 declare LOCALPTX=${HOME}/path/to/pretext
+declare LOCALWEBSITE=${HOME}/path/to/PreTeXt-website

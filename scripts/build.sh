@@ -27,7 +27,13 @@ echo ${DIR}
 # But sometimes we want to test a change using the current
 # version/branch of some repositories, principally pretext itself.
 # So we allow a single command line option "local", which if present
-# will adjust some components of the build.
+# builds from development copies named in  paths.sh, as they stand:
+# LOCALPTX for the pretext repository, and LOCALWEBSITE for the
+# website repository (page sources, static content, and the source
+# formatter), rather than the copies of those two repositories that
+# publish the site.  The other repositories still come from REPOS.
+# This script is whichever copy is run, so a change to the script
+# itself is tested by running the copy in LOCALWEBSITE.
 #
 # The other command line option, "ci", is for an automated build,
 # such as the GitHub Actions workflow in
@@ -44,9 +50,11 @@ declare MODE=${1:-public}
 case "${MODE}" in
 	public|ci)
 		declare PTX=${REPOS}/pretext
+		declare WEBSITE=${DIR}/..
 		;;
 	local)
 		declare PTX=${LOCALPTX}
+		declare WEBSITE=${LOCALWEBSITE:-}
 		;;
 	*)
 		echo "ERROR: unrecognized option \"${1}\", expecting  local  or  ci  (or nothing)." >&2
@@ -56,6 +64,11 @@ esac
 
 if [ -z "${REPOS:-}" ] ; then
 	echo "ERROR: REPOS is not set.  Set it in  paths.sh  (see paths.template.sh) or in the environment." >&2
+	exit 1
+fi
+
+if [ -z "${WEBSITE}" ] ; then
+	echo "ERROR: LOCALWEBSITE is not set.  Set it in  paths.sh  (see paths.template.sh) to the development copy of the website repository." >&2
 	exit 1
 fi
 
@@ -125,8 +138,9 @@ DEBUG=1
 #         scripts/pretext-format/update-format
 #
 #     in the  scripts/pretext-format  directory of the website
-#     repository.  This in turn requires having  npm  for
-#     installation, and  node  for use.
+#     repository (for a local build, the copy named by LOCALWEBSITE).
+#     This in turn requires having  npm  for installation,
+#     and  node  for use.
 #
 # 6.  The "pdf-fo" format (an experimental, LaTeX-free route to an
 #     accessible PDF via XSL-FO) is rendered by the Apache FOP
@@ -167,7 +181,7 @@ STAGED=${STAGED:-$(mktemp -d "${TMPDIR:-/tmp}/staged.XXXXXXXX")}
 declare PTXPTX=${PTX}/pretext/pretext
 
 # PreTeXt source formatter (see scripts/pretext-format/README.md)
-declare PTXFORMAT=${DIR}/pretext-format/node_modules/.bin/pretext-format
+declare PTXFORMAT=${WEBSITE}/scripts/pretext-format/node_modules/.bin/pretext-format
 # Options chosen for compact presentation inside the
 # bounded-width knowls used in annotated examples:
 # aggressive line-breaking and a two-space indent.
@@ -208,7 +222,7 @@ declare G=${PTX}/doc/guide
 declare ES=${PTX}/examples/epub
 declare SS=${PTX}/examples/sample-slideshow
 declare SLP=${PTX}/schema
-declare PELICAN=${DIR}/../site
+declare PELICAN=${WEBSITE}/site
 
 ###############
 # Overall Setup
@@ -258,7 +272,7 @@ if [ "${MODE}" = "public" ] ; then
 	echo
 	echo "BUILD: website repository update :BUILD"
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-	cd ${DIR}/..
+	cd ${WEBSITE}
 	# Each condition is checked on its own.  A plain "git pull --ff-only"
 	# is not enough: when the remote has nothing new it succeeds even
 	# from a modified or ahead-of-origin copy, which is exactly the state
@@ -266,12 +280,12 @@ if [ "${MODE}" = "public" ] ; then
 	declare WEBSITE_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 	if [ "${WEBSITE_BRANCH}" != "main" ] ; then
 		echo "ERROR: the website repository is on branch ${WEBSITE_BRANCH}, not main." >&2
-		echo "Switch to main before building, or run  build.sh local  to build from the copy as it stands." >&2
+		echo "Switch to main before building, or run  build.sh local  to build from the development copy named by LOCALWEBSITE." >&2
 		exit 1
 	fi
 	if [ -n "$(git status --porcelain --untracked-files=no)" ] ; then
 		echo "ERROR: the website repository has uncommitted changes to tracked files." >&2
-		echo "Commit or stash them, or run  build.sh local  to build from the copy as it stands." >&2
+		echo "Commit or stash them, or run  build.sh local  to build from the development copy named by LOCALWEBSITE." >&2
 		exit 1
 	fi
 	if ! git fetch origin main ; then
@@ -280,7 +294,7 @@ if [ "${MODE}" = "public" ] ; then
 	fi
 	if [ -n "$(git rev-list origin/main..HEAD)" ] ; then
 		echo "ERROR: the website repository has commits that are not on origin/main." >&2
-		echo "Push them, or run  build.sh local  to build from the copy as it stands." >&2
+		echo "Push them, or run  build.sh local  to build from the development copy named by LOCALWEBSITE." >&2
 		exit 1
 	fi
 	if ! git merge --ff-only origin/main ; then
@@ -362,7 +376,7 @@ fi
 echo
 echo "BUILD: copying static content :BUILD"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-cp -a ${DIR}/../static/. ${STAGED}
+cp -a ${WEBSITE}/static/. ${STAGED}
 
 #################
 # Landing pages #
@@ -626,7 +640,7 @@ ${PTXPTX} -v -d ${EXAMPLESOUT}/sample-slideshow/revealjs -c doc -f revealjs -p $
 echo
 echo "BUILD: recording repository commits :BUILD"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-for REPO in ${DIR}/.. ${PTX} ${PP} ${GFA}; do
+for REPO in ${WEBSITE} ${PTX} ${PP} ${GFA}; do
 	echo "$(basename $(cd ${REPO} && pwd)) $(git -C ${REPO} rev-parse HEAD)"
 done > ${STAGED}/build-info.txt
 cat ${STAGED}/build-info.txt
