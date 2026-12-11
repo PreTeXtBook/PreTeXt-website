@@ -263,6 +263,8 @@ fi
 
 # 0.  PreTeXtBook/PreTeXt-website
 
+declare PUBLIC_WEBSITE=https://github.com/PreTeXtBook/PreTeXt-website.git
+
 # This repository, holding this script and the page sources.  Unlike
 # the repositories below, a stale or modified copy here does not fail
 # loudly, it just quietly builds and publishes the wrong site.  So the
@@ -274,9 +276,9 @@ if [ "${MODE}" = "public" ] ; then
 	echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 	cd ${WEBSITE}
 	# Each condition is checked on its own.  A plain "git pull --ff-only"
-	# is not enough: when the remote has nothing new it succeeds even
-	# from a modified or ahead-of-origin copy, which is exactly the state
-	# worth catching.
+	# is not enough: when the public repository has nothing new it
+	# succeeds even from a copy that is modified or ahead of the public
+	# repository, which is exactly the state worth catching.
 	declare WEBSITE_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 	if [ "${WEBSITE_BRANCH}" != "main" ] ; then
 		echo "ERROR: the website repository is on branch ${WEBSITE_BRANCH}, not main." >&2
@@ -288,17 +290,21 @@ if [ "${MODE}" = "public" ] ; then
 		echo "Commit or stash them, or run  build.sh local  to build from the development copy named by LOCALWEBSITE." >&2
 		exit 1
 	fi
-	if ! git fetch origin main ; then
-		echo "ERROR: could not reach origin to update the website repository." >&2
+	# The site is built from the main branch of the public repository
+	# on GitHub, fetched by its address, whatever the remotes of this
+	# copy are named or point to.  A copy whose "origin" is a personal
+	# fork still builds what is public, never the fork's main.
+	if ! git fetch ${PUBLIC_WEBSITE} main ; then
+		echo "ERROR: could not reach ${PUBLIC_WEBSITE} to update the website repository." >&2
 		exit 1
 	fi
-	if [ -n "$(git rev-list origin/main..HEAD)" ] ; then
-		echo "ERROR: the website repository has commits that are not on origin/main." >&2
-		echo "Push them, or run  build.sh local  to build from the development copy named by LOCALWEBSITE." >&2
+	if [ -n "$(git rev-list FETCH_HEAD..HEAD)" ] ; then
+		echo "ERROR: the website repository has commits that are not on main of ${PUBLIC_WEBSITE}." >&2
+		echo "Merge them there, or run  build.sh local  to build from the development copy named by LOCALWEBSITE." >&2
 		exit 1
 	fi
-	if ! git merge --ff-only origin/main ; then
-		echo "ERROR: could not fast-forward the website repository to origin/main." >&2
+	if ! git merge --ff-only FETCH_HEAD ; then
+		echo "ERROR: could not fast-forward the website repository to main of ${PUBLIC_WEBSITE}." >&2
 		exit 1
 	fi
 fi
