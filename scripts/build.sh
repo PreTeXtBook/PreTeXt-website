@@ -388,14 +388,21 @@ cp -a ${WEBSITE}/static/. ${STAGED}
 # Landing pages #
 #################
 
-# Gallery and Catalog page, generated from pretext-projects data.
-# Produces an HTML file with Pelican metadata, placed where Pelican
-# can process it as a page (the "generated" content directory).
+# Gallery page, generated from pretext-projects data: ten exemplary
+# textbooks.  Produces an HTML file with Pelican metadata, placed where
+# Pelican can process it as a page (the "generated" content directory).
 echo
-echo "BUILD: creating Gallery and Catalog page :BUILD"
-echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+echo "BUILD: creating Gallery page :BUILD"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 install -d ${PELICAN}/generated
 xsltproc -o ${PELICAN}/generated/gallery.html --xinclude ${PP}/xsl/gallery-catalog-html.xsl ${PP}/src/projects.xml
+
+# Catalog page, generated from the same data in the same way: books
+# and other projects, grouped by subject and level.
+echo
+echo "BUILD: creating Catalog page :BUILD"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+xsltproc -o ${PELICAN}/generated/catalog.html --xinclude ${PP}/xsl/catalog-html.xsl ${PP}/src/projects.xml
 
 # Course Materials page, generated from pretext-projects data in the
 # same way: course notes, lab manuals and other materials written for

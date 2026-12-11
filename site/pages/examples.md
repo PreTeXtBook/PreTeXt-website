@@ -6,7 +6,7 @@ save_as: examples.html
 
 We have a variety of PreTeXt projects designed to be examples of what is possible with PreTeXt.  These are not necessarily <q>best practices</q>, especially since they are also used for testing new features and new code.  They can be an adjunct to the documentation, and are always built with the very latest version of PreText.  Be sure to look for <q>annotated</q> HTML versions of the Sample Article and the Sample Book, which contain easy access to the source code right next to the output.  These source for these examples are part of the PreTeXt repository, so you can explore them further there.
 
-To see examples of actual books (and other projects), see the Gallery at the main page of this site.
+To see examples of actual books (and other projects), see the [Gallery](gallery.html) and the [Catalog](catalog.html).
 
 ### Sample Book
 
